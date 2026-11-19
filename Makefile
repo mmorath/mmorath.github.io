@@ -91,7 +91,7 @@ serve: ## Live-preview the site with reload (http://127.0.0.1:8000)
 
 # Own sites of the Mac apps, each with its own mkdocs.yml under apps/<name>/,
 # served at hecateapps.com/<name>/ next to Hecate (same repo, same gh-pages).
-APPS := leafrelief frameworthy
+APPS := leafrelief frameworthy huntthatmeter
 
 build: ## Build Hecate + the app sites into ./site (clean, strict)
 	@$(MKDOCS) build --clean

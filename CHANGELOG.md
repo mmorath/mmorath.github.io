@@ -20,6 +20,10 @@ Convention: for privacy-relevant edits, record **all three language variants** a
 
 ## [Unreleased]
 
+### Added — HuntThatMeter site (2026-11-19)
+
+New app site `apps/huntthatmeter/` (landing, privacy, support; en, de, fr, es), served at `hecateapps.com/huntthatmeter/`. Status "in testing (TestFlight)", no App Store link. Privacy claim for the current build: no account, no tracking, nothing leaves the device; iCloud is not used yet and is announced as planned, the policy is to be updated before it ships. Registered in `APPS` in the Makefile.
+
 ### Changed — app sites follow the apps (2026-10-21)
 
 Leaf Relief: search by meaning now works in all four languages, the product page says so (only natural-language search stays German/English). Frameworthy: the product page shows the same four screenshots per language as the App Store (expert view and guided mode, light and dark, from a generated test video), replacing "screenshots will follow".
