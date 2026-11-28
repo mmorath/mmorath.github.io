@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{#
+  Favicons beyond the one Material links itself (theme.favicon, the SVG).
+  The SVG is the small 16-32 px drawing of the wheel and switches colour with
+  prefers-color-scheme; browsers that cannot read SVG favicons fall back to the
+  ICO (white wheel on a black disc, readable on light and dark tabs), and iOS
+  takes the apple-touch-icon for home-screen bookmarks (the full app icon).
+  All three are generated from hecate-business tools/strophalos.py.
+#}
+{% block extrahead %}
+  <link rel="icon" href="{{ 'assets/favicon.ico' | url }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
+{% endblock %}

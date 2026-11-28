@@ -86,6 +86,22 @@ desktop-privacy: ## Copy "Datenschutz — Desktop" from hecate-meta into the Cap
 desktop-privacy-check: ## Are the desktop blocks of the privacy pages up to date with hecate-meta? (writes nothing)
 	python3 tools/desktop_privacy.py --check
 
+# Press, brand and partner kits. Built in the private business repo
+# (`make kits` there); this copies the six PDFs, the six ZIPs and the two
+# logo previews into docs/assets/press/. The site never builds them itself.
+BUSINESS_REPO ?= ../hecate-business
+PRESS_DIR := docs/assets/press
+
+press: ## Copy the press/brand/partner kits (PDF + ZIP, DE + EN) from hecate-business
+	@test -d $(BUSINESS_REPO)/dist/kits || { echo "no $(BUSINESS_REPO)/dist/kits -- run 'make kits' there first"; exit 1; }
+	@mkdir -p $(PRESS_DIR)
+	@for k in brand-kit pressekit partner-kit; do \
+	  cp $(BUSINESS_REPO)/dist/$$k.pdf $(BUSINESS_REPO)/dist/$$k-en.pdf $(PRESS_DIR)/ || exit 1; \
+	  cp $(BUSINESS_REPO)/dist/kits/hecate-$$k-de.zip $(BUSINESS_REPO)/dist/kits/hecate-$$k-en.zip $(PRESS_DIR)/ || exit 1; \
+	done
+	@cp $(BUSINESS_REPO)/marketing/logo/hecate-lockup-black.svg $(BUSINESS_REPO)/marketing/logo/hecate-lockup-white.svg $(PRESS_DIR)/
+	@printf "$(DIM)copied → $(PRESS_DIR)/$(RESET)\n"
+
 serve: ## Live-preview the site with reload (http://127.0.0.1:8000)
 	@$(MKDOCS) serve -a $(SERVE_ADDR)
 
@@ -110,7 +126,7 @@ clean: ## Remove the local build output (./site)
 	@rm -rf $(SITE_DIR)
 	@printf "$(DIM)removed $(SITE_DIR)/$(RESET)\n"
 
-.PHONY: hooks desktop-privacy desktop-privacy-check help install screens screens-check badges serve build deploy clean
+.PHONY: press hooks desktop-privacy desktop-privacy-check help install screens screens-check badges serve build deploy clean
 
 hooks: ## Activate the repo's git hooks (authorship gate, CONTRIBUTING.md)
 	git config core.hooksPath .githooks

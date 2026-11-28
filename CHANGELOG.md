@@ -20,12 +20,17 @@ Convention: for privacy-relevant edits, record **all three language variants** a
 
 ## [Unreleased]
 
+### Added — Press & brand page (2026-11-28)
+
+New page `hecate/press/` (en, de; fr and es fall back to English), in the nav as "Press & brand" before Support. It offers the brand kit, press kit and partner kit as PDF and ZIP in English and German, plus the one-sentence and short description, the key facts (175 countries and regions, four languages, on the App Store since September 2026) and terms of use for the material. The only contact named is info@hecateapps.com. The kits are built in the business repo; `make press` copies them into `docs/assets/press/`. The Apple trademark notice is on the page because the kits contain App Store badges.
+
 ### Added — HuntThatMeter site (2026-11-19)
 
 New app site `apps/huntthatmeter/` (landing, privacy, support; en, de, fr, es), served at `hecateapps.com/huntthatmeter/`. Status "in testing (TestFlight)", no App Store link. Privacy claim for the current build: no account, no tracking, nothing leaves the device; iCloud is not used yet and is announced as planned, the policy is to be updated before it ships. Registered in `APPS` in the Makefile.
 
 ### Changed — app sites follow the apps (2026-10-21)
 
+- **Logo: the wheel is now drawn geometrically** (2026-11-28). The header logo, the inverse logo and the favicon carry the new drawing: true circles instead of the earlier traced version, same size and position. The favicon is a small drawing for 16-32 px (outer ring, a ring with three gaps, a dot), because the five rings of the full wheel turn grey at tab size; `favicon.ico` (white on a black disc) and `apple-touch-icon.png` (the app icon) are linked through `overrides/main.html`.
 Leaf Relief: search by meaning now works in all four languages, the product page says so (only natural-language search stays German/English). Frameworthy: the product page shows the same four screenshots per language as the App Store (expert view and guided mode, light and dark, from a generated test video), replacing "screenshots will follow".
 
 ### Added — own sites for Leaf Relief and Frameworthy (2026-10-21)

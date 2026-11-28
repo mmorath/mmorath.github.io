@@ -7,7 +7,9 @@ copyright: © 2023-2026 Matthias Morath · All rights reserved
 theme:
   name: material
   logo: assets/hecate-logo.png            # transparent white mark — blends on the black header
-  favicon: assets/hecate-favicon.svg      # transparent adaptive SVG — white maze on dark tabs, dark on light
+  favicon: assets/hecate-favicon.svg      # small 16-32 px drawing of the wheel, adaptive: white on dark tabs, dark on light
+  # overrides/main.html adds the ICO fallback and the apple-touch-icon.
+  custom_dir: overrides
   palette:
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
@@ -84,6 +86,7 @@ plugins:
             Support: Support
             Terms: Nutzungsbedingungen
             Legal notice: Impressum
+            Press & brand: Presse & Marke
         - locale: fr
           name: Français
           build: true
@@ -101,6 +104,7 @@ plugins:
             Support: Assistance
             Terms: Conditions d'utilisation
             Legal notice: Mentions légales
+            Press & brand: Presse & marque
         - locale: es
           name: Español
           build: true
@@ -118,6 +122,7 @@ plugins:
             Support: Soporte
             Terms: Condiciones de uso
             Legal notice: Aviso legal
+            Press & brand: Prensa y marca
 
 markdown_extensions:
   - admonition
@@ -182,6 +187,10 @@ nav:
   # first child is the hub itself (navigation.indexes). The per-app pages keep
   # their URLs: App Store Connect links straight at them, and nav placement
   # never moves a page.
+  # Presse, Marke und Partner: die drei Kits aus hecate-business (make press).
+  # Vor Support, weil es wie Support eine Anlaufstelle fuer Fremde ist, aber
+  # nach den Apps: wer ueber Hecate schreibt, hat die Apps schon gesehen.
+  - Press & brand: hecate/press/index.md
   - Support:
       - Overview: hecate/support/index.md
       - For operators: hecate/support/operator/index.md
