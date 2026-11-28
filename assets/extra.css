@@ -146,3 +146,18 @@
 .appstore .on-dark { display: none; }
 [data-md-color-scheme="slate"] .appstore .on-light { display: none; }
 [data-md-color-scheme="slate"] .appstore .on-dark { display: inline; }
+
+/* Press & brand: the lockup at the top of the page, black on light and white
+ * on dark — the same swap as the App Store badge, because the brand is strictly
+ * black and white and either file alone vanishes in one of the two schemes. */
+.presslogo {
+  margin: 1.2rem 0 1.6rem;
+  line-height: 0;
+}
+.presslogo img {
+  height: 56px;
+  width: auto;
+}
+.presslogo .on-dark { display: none; }
+[data-md-color-scheme="slate"] .presslogo .on-light { display: none; }
+[data-md-color-scheme="slate"] .presslogo .on-dark { display: inline; }
