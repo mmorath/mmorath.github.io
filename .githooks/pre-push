@@ -1,3 +1,6 @@
 #!/bin/sh
-# pre-push — hecate family authorship gate (hecate-meta RS12).
+# pre-push — hecate family authorship gate (hecate-meta RS12), then the
+# release gate: no document leaves this repo without the owner's consent
+# (owner rule 2026-11-29, tools/check_release.py).
+python3 "$(git rev-parse --show-toplevel)/tools/check_release.py" || exit 1
 exec sh "$(git rev-parse --show-toplevel)/.githooks/pre-push-authorship" "$@"

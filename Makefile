@@ -100,6 +100,8 @@ press: ## Copy the press/brand/partner kits (PDF + ZIP, DE + EN) from hecate-bus
 	  cp $(BUSINESS_REPO)/dist/kits/hecate-$$k-de.zip $(BUSINESS_REPO)/dist/kits/hecate-$$k-en.zip $(PRESS_DIR)/ || exit 1; \
 	done
 	@cp $(BUSINESS_REPO)/marketing/logo/hecate-lockup-black.svg $(BUSINESS_REPO)/marketing/logo/hecate-lockup-white.svg $(PRESS_DIR)/
+	@cp $(BUSINESS_REPO)/marketing/logo/hecate-lockup-stacked-black.svg $(BUSINESS_REPO)/marketing/logo/hecate-lockup-stacked-white.svg $(PRESS_DIR)/
+	@printf "$(DIM)new or changed documents need the owner's release: python3 tools/check_release.py --approve <file>$(RESET)\n"
 	@printf "$(DIM)copied → $(PRESS_DIR)/$(RESET)\n"
 
 serve: ## Live-preview the site with reload (http://127.0.0.1:8000)
@@ -109,7 +111,10 @@ serve: ## Live-preview the site with reload (http://127.0.0.1:8000)
 # served at hecateapps.com/<name>/ next to Hecate (same repo, same gh-pages).
 APPS := leafrelief frameworthy huntthatmeter
 
-build: ## Build Hecate + the app sites into ./site (clean, strict)
+release-check: ## Is every published document released by the owner? (owner rule 2026-11-29)
+	@python3 tools/check_release.py
+
+build: release-check ## Build Hecate + the app sites into ./site (clean, strict)
 	@$(MKDOCS) build --clean
 	@for a in $(APPS); do $(MKDOCS) build --strict -f apps/$$a/mkdocs.yml -d $(CURDIR)/$(SITE_DIR)/$$a || exit 1; done
 	@printf "$(DIM)built → $(SITE_DIR)/ (hecate + $(APPS))$(RESET)\n"
@@ -126,7 +131,7 @@ clean: ## Remove the local build output (./site)
 	@rm -rf $(SITE_DIR)
 	@printf "$(DIM)removed $(SITE_DIR)/$(RESET)\n"
 
-.PHONY: press hooks desktop-privacy desktop-privacy-check help install screens screens-check badges serve build deploy clean
+.PHONY: release-check press hooks desktop-privacy desktop-privacy-check help install screens screens-check badges serve build deploy clean
 
 hooks: ## Activate the repo's git hooks (authorship gate, CONTRIBUTING.md)
 	git config core.hooksPath .githooks
