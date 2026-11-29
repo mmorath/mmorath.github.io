@@ -1,0 +1,18 @@
+# RELEASED.txt — documents the owner has agreed to publish on this site.
+# One line per file: path and SHA-256 at the time of consent.
+# Owner rule 2026-11-29: no correspondence or written work is published
+# without consent. tools/check_release.py enforces this list.
+# Last change: 2026-11-29 — owner: press page live 2026-11-28; brand logos (stacked lockup, house style v1.2.0) released 2026-11-29
+
+docs/assets/press/brand-kit-en.pdf 562f78039113b2aa7814c9b505ab3fec0ab4c24ad7ce9d0fd8ae214c3afeea5c
+docs/assets/press/brand-kit.pdf c7d99f5f3d46a2e53d069cec35d18867282e5b151ef126856722c489713df5b4
+docs/assets/press/hecate-brand-kit-de.zip a2a4282a848358629ddf4b79b77c8ec1c8b48ee60eead012d27b643d0b357375
+docs/assets/press/hecate-brand-kit-en.zip 4400c6bdc142062c7ce64f11028dd796a355bbe246da5d427941fbaaf84ebe8f
+docs/assets/press/hecate-partner-kit-de.zip 5c326e553678f35eceecfafbbb9fee2d0f968b73b8af07b78d99f69c7be3e227
+docs/assets/press/hecate-partner-kit-en.zip 06f5552ffbe28b01e80e1d9bb7ef73a30058864ad78ccdb465e99f79245c2f6c
+docs/assets/press/hecate-pressekit-de.zip 20aae14ea0e08fc75bbcdd8f0d7f27846c47fd3de9ddb544cb719aa662c1cfbc
+docs/assets/press/hecate-pressekit-en.zip 9e76d2d78139f96f923b63a749dd0542227291cf1601837693388ac6a1475135
+docs/assets/press/partner-kit-en.pdf eae71817735bb604bf1b483a47a5274e8d47217d8ca4ddda9fef564751e40756
+docs/assets/press/partner-kit.pdf e9f20f9c995064c62ac8c6831115b6311db3f29c1524d6bb56b2e3c7dde8054e
+docs/assets/press/pressekit-en.pdf 2c230e1aad74faf27f0fb9336ae4aaa46ad8143495c3deb6bfbd11cdd02f3526
+docs/assets/press/pressekit.pdf c41c21f9e6e09eaee51558c6c80b6ba517e5283b22a92526c1d1db9224a131eb
