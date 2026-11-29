@@ -12,7 +12,11 @@ The check fails when
      has changed since it was approved (its SHA-256 no longer matches), or
   2. any file name in the site sources looks like correspondence or an
      internal draft (mail, reply, draft, offer, contract, review …),
-     listed or not.
+     listed or not, or
+  3. any tracked text file names a writing or coding tool (owner rule
+     2026-11-29: tool names never appear on this public site, also not in
+     CONTRIBUTING or the tooling). The names are stored only as SHA-256 of
+     the lower-case word, so this file does not spell them out either.
 
 It runs before every build and deploy (make build) and in the pre-push hook.
 
@@ -27,6 +31,7 @@ import argparse
 import datetime
 import hashlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -46,6 +51,42 @@ VERDACHT = re.compile(
     r"\bmail\b|e-?mail|\.eml$|angebot|offer|vertrag|contract|rechnung|invoice|"
     r"review-|nda\b|intern\b|internal|vertraulich|confidential|summary-corrected",
     re.I)
+
+# SHA-256 of forbidden tool names (lower case). Add one with:
+#   printf '%s' name | shasum -a 256
+WERKZEUGE = {
+    "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d",
+    "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131",
+    "60965168ce762e949600281ba6d01fee136e5b6e8257b1f216f9025ed324474c",
+    "7d3194f79e645c42e4396dda38be04766810ec6a00d00aced3ffc2a0a1f1a9ef",
+    "3ea125d0bff386e6754b3782b300016fc79a9cf8f8669c0a5c3db64467ddb681",
+}
+TEXT = {".md", ".markdown", ".html", ".htm", ".css", ".js", ".json", ".yml", ".yaml",
+        ".toml", ".txt", ".py", ".sh", ".svg", ".xml", ".tex", ".cfg", ".ini", ""}
+WORT = re.compile(r"[a-z0-9]+")
+
+
+def werkzeugnamen() -> list[str]:
+    """Tracked text files that name a forbidden tool (file:line)."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], check=True,
+                             capture_output=True).stdout.decode().split("\0")
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    treffer: list[str] = []
+    for rel in filter(None, out):
+        p = ROOT / rel
+        if not p.is_file() or p.suffix.lower() not in TEXT:
+            continue
+        try:
+            zeilen = p.read_text(encoding="utf-8").splitlines()
+        except (UnicodeDecodeError, OSError):
+            continue
+        for nr, z in enumerate(zeilen, 1):
+            if any(hashlib.sha256(w.encode()).hexdigest() in WERKZEUGE
+                   for w in WORT.findall(z.lower())):
+                treffer.append(f"names a tool, never on the public site: {rel}:{nr}")
+    return treffer
 
 
 def sha(p: Path) -> str:
@@ -92,6 +133,7 @@ def pruefen() -> int:
     for rel in freigabe:
         if not (ROOT / rel).exists():
             fehler.append(f"listed in RELEASED.txt but missing: {rel}")
+    fehler += werkzeugnamen()
     if fehler:
         print("check_release: publication blocked (owner rule 2026-11-29):", file=sys.stderr)
         for f in fehler:

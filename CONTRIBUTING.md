@@ -14,10 +14,17 @@ replies and drafts, and documents such as offers, reports and summaries.
   `make deploy` and in the pre-push hook. Only the owner approves:
   `python3 tools/check_release.py --approve <file>`.
 
+## No tool names on this site (owner rule, 2026-11-29)
+
+This repository is public. The names of writing or coding tools appear
+nowhere in it — not on the pages, not in this file, not in the tooling.
+`tools/check_release.py` refuses any tracked text file that names one; it
+runs before every build, deploy and push.
+
 ## Authorship (binding, family-wide — 2026-09-03)
 
 Every commit in this repository is authored and committed by its human
-maintainer. AI assistants (e.g. Claude) are tools, not contributors — for
+maintainer. AI assistants are tools, not contributors — for
 legal reasons (authorship and rights attribution must rest with a natural
 person):
 
