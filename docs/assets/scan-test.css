@@ -1,0 +1,87 @@
+/* Scanner check pages (hecate/scan-test/ and hecate/scan-test/vergleich/).
+ * Loaded by those two pages only (a <link> in the page body), not site-wide.
+ * The code images are always on white with a quiet zone, also in dark mode:
+ * a scanner reads dark modules on a light background, nothing else. */
+
+.md-typeset .scan-card {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.6rem 0 0.4rem;
+  padding: 24px;            /* quiet zone on top of the one inside the image */
+  background: #fff;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 4px;
+  width: fit-content;
+}
+.md-typeset .scan-card img {
+  display: block;
+  image-rendering: pixelated;      /* no smoothing: modules stay sharp */
+  image-rendering: crisp-edges;
+  max-width: 100%;                 /* narrow screens: shrink instead of scrolling */
+  height: auto;
+}
+.md-typeset .scan-values { margin-top: 0; }
+.md-typeset .scan-values code { word-break: break-all; }
+.md-typeset .scan-link { margin-top: 1.5rem; }
+
+/* ---- comparison view ---- */
+.scan-tools { display: grid; gap: 0.8rem; margin: 1rem 0; }
+.scan-tools textarea { width: 100%; min-height: 6rem; font: 0.8rem/1.3 var(--md-code-font-family, monospace);
+  background: var(--md-code-bg-color); color: var(--md-code-fg-color); border: 1px solid var(--md-default-fg-color--lightest); padding: 0.4rem; box-sizing: border-box; }
+.scan-tools button { font: inherit; padding: 0.3rem 0.8rem; cursor: pointer; }
+.scan-msgs { list-style: none; margin: 0.5rem 0; padding: 0; }
+.scan-msg-bad::before { content: "\2715  "; font-weight: 700; }
+.scan-msg-bad { color: var(--scan-bad); }
+[hidden] { display: none !important; }
+
+:root, [data-md-color-scheme="default"] {
+  --scan-ok: #1b7a3a; --scan-warn: #8a5a00; --scan-bad: #b3261e; --scan-none: #5f6368;
+}
+[data-md-color-scheme="slate"] {
+  --scan-ok: #6fdc8c; --scan-warn: #ffc857; --scan-bad: #ff8a80; --scan-none: #b0b4ba;
+}
+.scan-table-wrap { overflow-x: auto; }
+.md-typeset table.scan-table { display: table; width: 100%; }
+.scan-table th, .scan-table td { vertical-align: top; }
+.scan-col-main { font-weight: 700; }
+.scan-col-sub { font-size: 0.8em; opacity: 0.8; font-weight: 400; }
+.scan-aborted { margin-top: 0.2rem; font-weight: 700; color: var(--scan-warn); border: 1px dashed var(--scan-warn); display: inline-block; padding: 0 0.3rem; }
+.scan-same th { background: var(--md-default-fg-color--lightest); text-align: left; }
+.scan-same-text { font-weight: 400; }
+.scan-same-same .scan-same-text::before { content: "\2713  "; color: var(--scan-ok); font-weight: 700; }
+.scan-same-differs .scan-same-text::before { content: "\2715  "; color: var(--scan-bad); font-weight: 700; }
+.scan-same-single .scan-same-text::before, .scan-same-none .scan-same-text::before { content: "\25CB  "; color: var(--scan-none); }
+.scan-cell { font: inherit; cursor: pointer; display: flex; gap: 0.4rem; align-items: center; width: 100%;
+  background: transparent; border: 2px solid currentColor; border-radius: 4px; padding: 0.3rem 0.5rem; text-align: left; }
+.scan-cell[aria-expanded="true"] { background: var(--md-default-fg-color--lightest); }
+.scan-shape { font-weight: 700; }
+.scan-tone-ok { color: var(--scan-ok); }
+.scan-tone-warn { color: var(--scan-warn); border-style: dashed; }
+.scan-tone-bad { color: var(--scan-bad); border-style: double; border-width: 4px; }
+.scan-tone-none { color: var(--scan-none); border-style: dotted; }
+.scan-word { color: var(--md-default-fg-color); }
+.scan-detail { border: 1px solid var(--md-default-fg-color--lighter); padding: 0.6rem 0.8rem; margin-top: 1rem; }
+.scan-detail h3 { margin-top: 0; }
+.scan-hexrow { display: flex; gap: 0.6rem; margin: 0.2rem 0; align-items: baseline; flex-wrap: wrap; }
+.scan-hexlabel { min-width: 8rem; font-weight: 700; }
+.scan-hexbytes { font-family: var(--md-code-font-family, monospace); word-break: break-all; }
+.scan-byte.scan-diff { background: var(--scan-bad); color: #fff; outline: 2px solid var(--scan-bad); text-decoration: underline; }
+[data-md-color-scheme="slate"] .scan-byte.scan-diff { color: #000; }
+.scan-legend { font-size: 0.85em; opacity: 0.85; }
+
+/* ---- print: a clean A4 sheet ---- */
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-top, .md-source-file, .md-content__button, .scan-noprint,
+  .md-typeset .admonition.scan-printhint { display: none !important; }
+  .md-main__inner, .md-content { margin: 0 !important; max-width: none !important; }
+  .md-content__inner { margin: 0 !important; padding: 0 !important; }
+  body, .md-typeset { color: #000 !important; background: #fff !important; font-size: 10pt; }
+  .md-typeset h1 { font-size: 16pt; margin: 0 0 4mm; }
+  .md-typeset h2 { font-size: 12pt; margin: 5mm 0 2mm; break-after: avoid; }
+  .scan-section { break-inside: avoid; }
+  .md-typeset .scan-card { border-color: #000; padding: 4mm; overflow: visible; }
+  .md-typeset .scan-card img { max-width: 100%; }
+}
