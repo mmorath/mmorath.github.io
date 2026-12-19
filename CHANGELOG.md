@@ -344,17 +344,15 @@ zustande kommt.
 
 ### Fixed — der Ort im Impressum stimmte nicht mit dem überein, was Apple veröffentlicht
 
-Das Impressum nannte als Ort **Ehingen (Donau)**, App Store Connect führt
-**Lauterach**. Beide teilen sich die Postleitzahl 89584 — Lauterach ist eine
-eigene Gemeinde im Alb-Donau-Kreis —, aber es ist nur eine davon die richtige.
+Das Impressum nannte einen anderen Ort als App Store Connect. Beide teilen sich
+dieselbe Postleitzahl, aber nur einer davon ist der richtige.
 
 Das ist keine Kosmetik: Apple **veröffentlicht** die Händlerangaben nach dem
 Digital Services Act auf jeder Produktseite. Zwei verschiedene Anbieteradressen
 desselben Unternehmens, eine im Store und eine im Impressum, wären genau die
 Abweichung, die bei einer Prüfung auffällt.
 
-Maßgeblich ist ab jetzt die Fassung aus App Store Connect: **Zum Burggraben 11,
-89584 Lauterach**. Das Bundesland steht bewusst nicht dabei — es gehört nicht in
+Maßgeblich ist ab jetzt die Fassung aus App Store Connect (Anschrift wie im Impressum). Das Bundesland steht bewusst nicht dabei — es gehört nicht in
 eine deutsche Postanschrift. Nachgezogen in allen vier Sprachfassungen sowie in
 `.env`, Briefkopf, Kuvert und Visitenkarte.
 
