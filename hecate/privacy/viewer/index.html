@@ -19,7 +19,7 @@
     
     
       
-        <title>Privacy Policy — Hecate for Apple TV - Hecate</title>
+        <title>Privacy Policy — Hecate Viewer (Apple TV and Android) - Hecate</title>
       
     
     
@@ -86,7 +86,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#privacy-policy-hecate-for-apple-tv" class="md-skip">
+        <a href="#privacy-policy-hecate-viewer-apple-tv-and-android" class="md-skip">
           Skip to content
         </a>
       
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Privacy Policy — Hecate for Apple TV
+              Privacy Policy — Hecate Viewer (Apple TV and Android)
             
           </span>
         </div>
@@ -1001,6 +1001,30 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#android-google-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android (Google Play)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Android (Google Play)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      The map
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#children" class="md-nav__link">
     <span class="md-ellipsis">
       Children
@@ -1034,9 +1058,10 @@
 
 
 
-<h1 id="privacy-policy-hecate-for-apple-tv">Privacy Policy — Hecate for Apple TV</h1>
+<h1 id="privacy-policy-hecate-viewer-apple-tv-and-android">Privacy Policy — Hecate Viewer (Apple TV and Android)</h1>
 <p><strong>Effective date:</strong> 2026-06-18
 <strong>Developer:</strong> Matthias Morath</p>
+<p><em>This page covers Hecate Viewer on Apple TV and on Android. The sections up to "Your choices" describe Apple TV; what differs on Android is under <a href="#android-google-play">Android (Google Play)</a>.</em></p>
 <p>The Hecate Apple TV app is a <strong>read-only viewer</strong>. It connects to an MQTT broker
 you configure and <strong>displays</strong> the assets published to it. It is a subscriber,
 not a sensor.</p>
@@ -1073,6 +1098,32 @@ never writes, and never transmits data to the developer or any third party.</p>
 delete beyond the broker connection settings, which you can change or remove on
 the device at any time. The asset data shown is governed by <em>your</em> broker's
 retention and access rules.</p>
+<h2 id="android-google-play">Android (Google Play)</h2>
+<p>Hecate Viewer for Android is free on <strong>Google Play</strong>. As above, it only reads
+from your broker and publishes nothing there. There is no subscription, no
+licence server and no account. Unlike on Apple TV:</p>
+<ul>
+<li><strong>Your location (optional):</strong> if you allow it, the map shows your position as
+  a dot ("you are here"). The location stays on the device and is sent nowhere,
+  neither to the broker nor to us. Without permission the Viewer works fully.</li>
+<li><strong>Camera (optional):</strong> only to scan a QR code (e.g. setup or an Apple TV).
+  Frames are decoded on the device and never stored or sent.</li>
+<li><strong>Send to Apple TV (optional):</strong> if you choose it, the broker configuration
+  including the password is sent <strong>once</strong>, encrypted (ChaCha20-Poly1305), over
+  your <strong>local network</strong> directly to the Apple TV whose QR code you scanned, not
+  over the internet and not through us.</li>
+<li><strong>Storage:</strong> the Viewer keeps received assets in memory only. The broker
+  password is encrypted with a non-exportable key in the <strong>Android Keystore</strong>;
+  Android's automatic backup is switched off for the app.</li>
+</ul>
+<h3 id="the-map">The map</h3>
+<p>The live map shows assets with a location on vector tiles from <strong>OpenFreeMap</strong>, operated by Hyperknot Software Kft.
+(Hungary, EU), possibly served through the Cloudflare CDN. Every tile request
+tells the map service the map area shown, and with it roughly where the displayed assets are and, when the map shows it, your own location, and, as
+any web request does, your IP address. No asset data and no identifier of ours
+is sent. According to OpenFreeMap, IP addresses are not logged, except
+temporarily for up to 30 days during security incidents. The map is drawn by
+the open-source MapLibre Native library, which contains no telemetry.</p>
 <h2 id="children">Children</h2>
 <p>Hecate is a professional/field utility and is not directed at children.</p>
 <h2 id="changes-to-this-policy">Changes to this policy</h2>

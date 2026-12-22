@@ -19,7 +19,7 @@
     
     
       
-        <title>Politique de confidentialité — Hecate pour Apple TV - Hecate</title>
+        <title>Politique de confidentialité — Hecate Viewer (Apple TV et Android) - Hecate</title>
       
     
     
@@ -86,7 +86,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#politique-de-confidentialite-hecate-pour-apple-tv" class="md-skip">
+        <a href="#politique-de-confidentialite-hecate-viewer-apple-tv-et-android" class="md-skip">
           Aller au contenu
         </a>
       
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Politique de confidentialité — Hecate pour Apple TV
+              Politique de confidentialité — Hecate Viewer (Apple TV et Android)
             
           </span>
         </div>
@@ -1001,6 +1001,30 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#android-google-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android (Google Play)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Android (Google Play)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-carte" class="md-nav__link">
+    <span class="md-ellipsis">
+      La carte
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#enfants" class="md-nav__link">
     <span class="md-ellipsis">
       Enfants
@@ -1034,9 +1058,10 @@
 
 
 
-<h1 id="politique-de-confidentialite-hecate-pour-apple-tv">Politique de confidentialité — Hecate pour Apple TV</h1>
+<h1 id="politique-de-confidentialite-hecate-viewer-apple-tv-et-android">Politique de confidentialité — Hecate Viewer (Apple TV et Android)</h1>
 <p><strong>Date d'effet :</strong> 18/06/2026
 <strong>Développeur :</strong> Matthias Morath</p>
+<p><em>Cette page couvre Hecate Viewer sur Apple TV et sur Android. Les sections jusqu'à « Vos choix » décrivent l'Apple TV ; ce qui diffère sur Android figure sous <a href="#android-google-play">Android (Google Play)</a>.</em></p>
 <p>L'application Hecate pour Apple TV est un <strong>viewer en lecture seule</strong>. Elle se
 connecte à un broker MQTT que vous configurez et <strong>affiche</strong> les actifs qui y
 sont publiés. C'est un abonné, pas un capteur.</p>
@@ -1076,6 +1101,35 @@ tiers.</p>
 supprimer — hormis les réglages de connexion au broker, que vous pouvez
 modifier ou retirer de l'appareil à tout moment. Les données affichées
 relèvent des règles de rétention et d'accès de <em>votre</em> broker.</p>
+<h2 id="android-google-play">Android (Google Play)</h2>
+<p>Hecate Viewer pour Android est gratuit sur <strong>Google Play</strong>. Comme ci-dessus, il
+lit uniquement depuis votre broker et n'y publie rien. Il n'y a ni abonnement,
+ni serveur de licences, ni compte. Contrairement à l'Apple TV :</p>
+<ul>
+<li><strong>Votre position (facultatif) :</strong> si vous l'autorisez, la carte affiche votre
+  position sous forme de point (« vous êtes ici »). La position reste sur
+  l'appareil et n'est envoyée nulle part, ni au broker ni à nous. Sans
+  autorisation, le Viewer fonctionne entièrement.</li>
+<li><strong>Caméra (facultatif) :</strong> uniquement pour scanner un QR code (par ex.
+  configuration ou Apple TV). Les images sont décodées sur l'appareil et ne sont
+  jamais enregistrées ni envoyées.</li>
+<li><strong>Envoyer vers une Apple TV (facultatif) :</strong> si vous le choisissez, la
+  configuration du broker, mot de passe compris, est envoyée <strong>une seule fois</strong>,
+  chiffrée (ChaCha20-Poly1305), par votre <strong>réseau local</strong> directement à l'Apple
+  TV dont vous avez scanné le QR code, ni par Internet ni par nous.</li>
+<li><strong>Stockage :</strong> le Viewer garde les assets reçus uniquement en mémoire. Le mot
+  de passe du broker est chiffré avec une clé non exportable dans l'<strong>Android
+  Keystore</strong> ; la sauvegarde automatique d'Android est désactivée pour l'app.</li>
+</ul>
+<h3 id="la-carte">La carte</h3>
+<p>La carte en direct affiche les assets dotés d'une position sur des tuiles vectorielles d'<strong>OpenFreeMap</strong>, exploité par Hyperknot
+Software Kft. (Hongrie, UE) ; Cloudflare peut servir de CDN. Chaque requête de
+tuile indique au service cartographique la zone affichée, et donc
+approximativement où se trouvent les assets affichés et, si la carte l'affiche, votre propre position, ainsi que, comme toute requête sur le réseau, votre
+adresse IP. Aucune donnée d'asset ni aucun identifiant de notre part n'est
+transmis. Selon OpenFreeMap, les adresses IP ne sont pas journalisées, sauf
+temporairement, jusqu'à 30 jours, lors d'incidents de sécurité. La carte est
+dessinée par la bibliothèque libre MapLibre Native, sans télémétrie.</p>
 <h2 id="enfants">Enfants</h2>
 <p>Hecate est un utilitaire professionnel et ne s'adresse pas aux enfants.</p>
 <h2 id="modifications-de-cette-politique">Modifications de cette politique</h2>

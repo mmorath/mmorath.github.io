@@ -880,6 +880,48 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Android">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-mapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      El mapa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suscripcion-a-traves-de-google-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suscripción a través de Google Play
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servidor-de-licencias-de-su-empresa-opcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      Servidor de licencias de su empresa (opcional)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aplicacion-de-escritorio-windows-macos-linux" class="md-nav__link">
     <span class="md-ellipsis">
       Aplicación de escritorio (Windows, macOS, Linux)
@@ -1217,6 +1259,48 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Android">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-mapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      El mapa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suscripcion-a-traves-de-google-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suscripción a través de Google Play
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servidor-de-licencias-de-su-empresa-opcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      Servidor de licencias de su empresa (opcional)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aplicacion-de-escritorio-windows-macos-linux" class="md-nav__link">
     <span class="md-ellipsis">
       Aplicación de escritorio (Windows, macOS, Linux)
@@ -1410,6 +1494,50 @@ Nunca ocurre por sí solo.</p>
 <p>Si prefiere quedarse el informe o dárselo a su propio departamento de TI:
 «Compartir …» en la misma pantalla se lo entrega como archivo de texto, sin que
 nosotros veamos nada.</p>
+<h2 id="android">Android</h2>
+<p>Hecate Capture para Android está disponible en <strong>Google Play</strong> (teléfonos) y,
+distribuido por su departamento de TI, para terminales como el Honeywell CT47.
+Todo lo anterior se aplica también allí, con estas diferencias:</p>
+<ul>
+<li><strong>Ubicación (opcional):</strong> solo si usted lo permite, al guardar una captura y
+  solo en primer plano, nunca en segundo plano. Puede revocar el permiso en los
+  ajustes de Android en cualquier momento; sin él, la captura se guarda sin
+  ubicación.</li>
+<li><strong>Cámara (opcional):</strong> solo para escanear códigos. Las imágenes se decodifican
+  en el dispositivo y nunca se guardan ni se envían.</li>
+<li><strong>Contraseña del broker:</strong> cifrada con una clave no exportable en el
+  <strong>Android Keystore</strong>, nunca en texto plano. La copia de seguridad automática
+  de Android (Google Drive, transferencia entre dispositivos) está desactivada
+  para la app.</li>
+</ul>
+<h3 id="el-mapa">El mapa</h3>
+<p>El detalle de un asset muestra su ubicación sobre teselas vectoriales de <strong>OpenFreeMap</strong>, operado por Hyperknot
+Software Kft. (Hungría, UE); Cloudflare puede servir de CDN. Cada solicitud de
+tesela indica al servicio de mapas el área mostrada y, con ella, aproximadamente
+dónde está el asset, además de, como toda solicitud en la red, su dirección IP. No se envían
+datos de assets ni ningún identificador nuestro. Según OpenFreeMap, las
+direcciones IP no se registran, salvo temporalmente, hasta 30 días, en
+incidentes de seguridad. El mapa lo dibuja la biblioteca de código abierto
+MapLibre Native, sin telemetría. Las teselas solo se cargan mientras está abierto el detalle de un asset con ubicación; un asset sin ubicación no carga ningún mapa.</p>
+<h3 id="suscripcion-a-traves-de-google-play">Suscripción a través de Google Play</h3>
+<p>La suscripción de la versión de Google Play funciona con <strong>Google Play
+Billing</strong>. El pago, su cuenta de Google y el comprobante de compra los trata
+Google según su propia política de privacidad; nosotros no vemos datos de pago.
+La app solo pregunta a Google Play si hay una suscripción activa. Nada sobre sus
+perfiles, capturas o broker se envía a Google.</p>
+<h3 id="servidor-de-licencias-de-su-empresa-opcional">Servidor de licencias de su empresa (opcional)</h3>
+<p>Además de la suscripción a través de Google Play, la app puede ocupar una plaza
+del <strong>servidor de licencias de su empresa</strong>. Para ello introduce la dirección
+del servidor y un token de unión que le da su departamento de TI (como código QR,
+imagen, archivo o a mano). La app se comunica entonces con ese servidor por una
+conexión cifrada con TLS y solo le indica: la app y su versión, un identificador
+aleatorio de esta instalación, el token de unión y el nombre de dispositivo que
+usted confirma al unirse (rellenado con el modelo del dispositivo, modificable).
+Ni capturas, ni perfiles, ni ubicación, ni credenciales del broker. <strong>El
+servidor de licencias lo opera el departamento de TI de su empresa, no
+nosotros; estos datos nunca nos llegan.</strong> El token de unión se guarda
+cifrado (Android Keystore) en el dispositivo. Sin servidor de licencias
+no se produce ninguna de estas conexiones.</p>
 <!-- desktop-privacy:start — generated by tools/desktop_privacy.py from hecate-meta docs/specs/legal/es.md; edit there, not here -->
 
 <h2 id="aplicacion-de-escritorio-windows-macos-linux">Aplicación de escritorio (Windows, macOS, Linux)</h2>
