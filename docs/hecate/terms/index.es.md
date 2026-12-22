@@ -11,7 +11,7 @@ es el jurídicamente vinculante.*
 
 ## Qué es Hecate
 
-Hecate es una familia de aplicaciones para iPhone, iPad y Apple TV que captura
+Hecate es una familia de aplicaciones para iPhone, iPad, Apple TV y Android que captura
 objetos físicos a partir de un **perfil** configurable, los ubica y los envía
 por **MQTT** al broker que usted elija.
 
@@ -30,7 +30,8 @@ Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)
 no complementaría la de Apple, competiría con ella — y tendría que pasar una
 revisión jurídica antes de mejorar nada. Por eso el campo para un EULA propio
 en App Store Connect queda vacío; es precisamente entonces cuando se aplica el
-contrato estándar de Apple. **Esta página explica, no sustituye nada.**
+contrato estándar de Apple. **Esta página explica, no sustituye nada.** Para las apps
+de Google Play, véase [Google Play (Android)](#google-play-android).
 
 ## El nivel gratuito
 
@@ -61,7 +62,7 @@ nada ni bloquea nada de lo que usted ya haya creado.
 
 ## Con quién se celebra el contrato
 
-Las aplicaciones Hecate se distribuyen exclusivamente a través de la **App
+En iPhone, iPad y Apple TV, las aplicaciones Hecate se distribuyen a través de la **App
 Store**. La compra o suscripción se celebra allí con **Apple**, no con
 nosotros. La facturación, las facturas, el desistimiento y la cancelación se
 gestionan por tanto a través de su cuenta de Apple. Las preguntas sobre el
@@ -88,6 +89,40 @@ reembolsarlas — por la vía habitual:
 **Sobre un reembolso decide Apple, no nosotros.** No tenemos sus datos de pago
 ni forma alguna de revertir un pago. Escríbanos de todos modos si algo falla:
 podemos corregir el defecto aunque no podamos mover el dinero.
+
+## Google Play (Android)
+
+Hecate Capture, Hecate Admin y Hecate Viewer están disponibles para Android a
+través de **Google Play**. Allí se aplica lo mismo que en la App Store, salvo
+que factura **Google**, no Apple.
+
+**Distribución.** La compra o suscripción en Google Play se celebra con
+**Google** (Google Commerce Limited), no con nosotros. Se aplican las
+[Condiciones de Servicio de Google Play](https://play.google.com/about/play-terms/).
+La facturación, las facturas, el desistimiento y la cancelación se gestionan a
+través de su cuenta de Google. Las preguntas sobre el producto en sí son
+bienvenidas en la dirección indicada abajo.
+
+**La suscripción.** Capture y Admin ofrecen la suscripción en Google Play de
+forma mensual o anual. Se factura a través de su cuenta de Google y **se renueva
+automáticamente** hasta que usted la cancele; nunca queda vinculado más de un
+período de facturación. Si la suscripción expira, no pierde nada: la app vuelve
+al nivel gratuito y no borra nada. El Viewer es gratuito y no tiene
+suscripción.
+
+**Cancelar.** Una suscripción se cancela en Google Play, en «Pagos y
+suscripciones» → «Suscripciones», o directamente aquí:
+
+[play.google.com/store/account/subscriptions](https://play.google.com/store/account/subscriptions)
+
+Por regla general, la cancelación surte efecto al final del período de
+facturación en curso; los detalles los fija Google. Desinstalar la app no
+cancela la suscripción.
+
+**Reembolsos.** El reembolso se solicita a Google Play; se aplican las
+[políticas de reembolso de Google Play](https://support.google.com/googleplay/answer/2479637).
+No tenemos acceso a sus datos de pago. Escríbanos de todos modos si algo falla:
+podemos corregir el defecto y estudiar un reembolso a través de Google Play.
 
 ## Si este proyecto termina
 

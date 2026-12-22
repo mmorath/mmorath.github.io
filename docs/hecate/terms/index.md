@@ -10,7 +10,7 @@ that legally governs.*
 
 ## What Hecate is
 
-Hecate is a family of apps for iPhone, iPad and Apple TV that captures physical
+Hecate is a family of apps for iPhone, iPad, Apple TV and Android that captures physical
 objects against a configurable **profile**, places them on the map, and streams
 them over **MQTT** to a broker of your choice.
 
@@ -29,7 +29,8 @@ We deliberately write **no licence of our own**. One we wrote ourselves would
 not supplement Apple's, it would compete with it — and it would need a lawyer's
 review before it improved anything. The custom EULA field in App Store Connect
 is therefore left empty; that is precisely when Apple's standard agreement
-applies. **This page explains, it replaces nothing.**
+applies. **This page explains, it replaces nothing.** For apps
+from Google Play, see [Google Play (Android)](#google-play-android).
 
 ## The free tier
 
@@ -59,7 +60,7 @@ free tier — it deletes nothing and locks nothing you have already created.
 
 ## Who you are buying from
 
-The Hecate apps are distributed exclusively through the **App Store**.
+On iPhone, iPad and Apple TV the Hecate apps are distributed through the **App Store**.
 A purchase or subscription is concluded there with **Apple**, not with us.
 Billing, invoices, withdrawal and cancellation therefore run through your Apple
 account. Questions about the product itself are welcome at the address below.
@@ -84,6 +85,39 @@ the usual route:
 **Whether a refund is granted is Apple's decision, not ours.** We hold neither
 your payment details nor any way to reverse a payment. Write to us anyway if
 something is wrong: we can fix the fault even when we cannot move the money.
+
+## Google Play (Android)
+
+Hecate Capture, Hecate Admin and Hecate Viewer are available for Android through
+**Google Play**. The same applies there as on the App Store, except that
+**Google** bills, not Apple.
+
+**Distribution.** A purchase or subscription on Google Play is concluded with
+**Google** (Google Commerce Limited), not with us. The
+[Google Play Terms of Service](https://play.google.com/about/play-terms/) apply.
+Billing, invoices, withdrawal and cancellation run through your Google account.
+Questions about the product itself are welcome at the address below.
+
+**The subscription.** Capture and Admin offer the subscription on Google Play
+monthly or yearly. It is billed through your Google account and **renews
+automatically** until you cancel it; you are never committed for longer than
+one billing period. When a subscription lapses you lose nothing: the app falls
+back to the free tier and deletes nothing. The Viewer is free and has no
+subscription.
+
+**Cancelling.** You cancel a subscription in Google Play under "Payments &
+subscriptions" → "Subscriptions", or directly here:
+
+[play.google.com/store/account/subscriptions](https://play.google.com/store/account/subscriptions)
+
+As a rule, cancelling takes effect at the end of the current billing period;
+Google sets the details. Uninstalling the app does not cancel the subscription.
+
+**Refunds.** You request a refund from Google Play; the
+[Google Play refund policies](https://support.google.com/googleplay/answer/2479637)
+apply. We have no access to your payment details. Write to us anyway if
+something is wrong: we can fix the fault and look into a refund through Google
+Play.
 
 ## If this project ends
 

@@ -20,6 +20,17 @@ Convention: for privacy-relevant edits, record **all three language variants** a
 
 ## [Unreleased]
 
+### Changed — Google Play and Android in terms and privacy (2026-12-22)
+
+Hecate Capture, Admin and Viewer are about to be distributed on Google Play, and the pages only spoke of the App Store and Apple.
+
+- **Terms** (`hecate/terms/`, en/de/fr/es): new section "Google Play (Android)" next to the App Store sections: distribution (contract with Google Commerce Limited, Google Play Terms of Service), subscription (billed through the Google account, renews automatically, at most one billing period), cancelling (Google Play → Payments & subscriptions → Subscriptions; uninstalling does not cancel), refunds (requested from Google Play under Google's refund policies; we can look into a refund through Google Play). "Distributed exclusively through the App Store" now reads "on iPhone, iPad and Apple TV … through the App Store"; the family description names Android; the licence section points to the new section. Reason: on Android, Google bills, cancels and refunds, not Apple.
+- **Privacy, Capture** (all four languages): new section "Android": optional location (foreground, at save time), camera for scanning only (decoded on the device), broker password in the Android Keystore, Android backup off, the map in the asset detail (OpenFreeMap tiles, what a tile request reveals), the subscription through Google Play Billing, and the optional licence server of the customer's company (what the app sends: app and version, random installation identifier, join token, the confirmed device name; nothing reaches us).
+- **Privacy, Admin** (all four languages): new section "Android": camera only while the scanner is open, no location, Keystore, backup off, Google Play Billing, the optional company licence server.
+- **Privacy, Viewer** (`hecate/privacy/viewer/`, the page the Android Viewer links to, all four languages): title now "Hecate Viewer (Apple TV and Android)", a note on which sections cover which platform, and a section "Android (Google Play)": free, no subscription, no licence server; optional location dot that stays on the device; camera only for QR codes; "Send to Apple TV" over the local network; the map (OpenFreeMap).
+
+Why each claim is true: checked against the Android apps' code and their own privacy notes on 2026-12-22 (licence request body, User-Agent, Keystore encryption of the join document, `allowBackup="false"`, map module). The Play wording is a draft until the owner approves it.
+
 ### Added — Press & brand page (2026-11-28)
 
 New page `hecate/press/` (en, de; fr and es fall back to English), in the nav as "Press & brand" before Support. It offers the brand kit, press kit and partner kit as PDF and ZIP in English and German, plus the one-sentence and short description, the key facts (175 countries and regions, four languages, on the App Store since September 2026) and terms of use for the material. The only contact named is info@hecateapps.com. The kits are built in the business repo; `make press` copies them into `docs/assets/press/`. The Apple trademark notice is on the page because the kits contain App Store badges.

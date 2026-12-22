@@ -6,7 +6,7 @@ rechtlich gilt.*
 
 ## Was Hecate ist
 
-Hecate ist eine Familie von Apps für iPhone, iPad und Apple TV, die physische
+Hecate ist eine Familie von Apps für iPhone, iPad, Apple TV und Android, die physische
 Objekte anhand eines konfigurierbaren **Profils** erfasst, sie verortet und
 über **MQTT** an einen Broker Ihrer Wahl streamt.
 
@@ -25,7 +25,8 @@ Wir schreiben **absichtlich keine eigene Lizenz**. Eine selbst verfasste würde
 Apples nicht ergänzen, sondern mit ihr konkurrieren — und müsste juristisch
 geprüft werden, bevor sie irgendetwas verbessert. Das Feld für eine eigene EULA
 in App Store Connect bleibt deshalb leer; genau dann greift Apples
-Standardvereinbarung. **Diese Seite erklärt, sie ersetzt nichts.**
+Standardvereinbarung. **Diese Seite erklärt, sie ersetzt nichts.** Für
+Apps aus Google Play siehe [Google Play (Android)](#google-play-android).
 
 ## Die kostenlose Stufe
 
@@ -57,8 +58,8 @@ bereits angelegt haben.
 
 ## Wo der Vertrag zustande kommt
 
-Die Hecate-Apps werden ausschließlich über den **App Store** vertrieben.
-Ein Kauf oder ein Abonnement kommt dort mit **Apple** zustande, nicht mit uns.
+Auf iPhone, iPad und Apple TV werden die Hecate-Apps über den **App Store**
+vertrieben. Ein Kauf oder ein Abonnement kommt dort mit **Apple** zustande, nicht mit uns.
 Abrechnung, Rechnung, Widerruf und Kündigung laufen deshalb über Ihren
 Apple-Account. Fragen zum Produkt selbst beantworten wir gerne unter der unten
 genannten Adresse.
@@ -83,6 +84,40 @@ vorgenommen werden — über den üblichen Weg:
 Zahlungsdaten noch die Möglichkeit, eine Zahlung zurückzuholen. Schreiben Sie
 uns trotzdem, wenn etwas nicht stimmt: Wir können den Fehler beheben, auch wenn
 wir das Geld nicht bewegen können.
+
+## Google Play (Android)
+
+Hecate Capture, Hecate Admin und Hecate Viewer gibt es für Android über
+**Google Play**. Dort gilt dasselbe wie beim App Store, nur rechnet **Google**
+ab, nicht Apple.
+
+**Vertrieb.** Ein Kauf oder ein Abonnement in Google Play kommt mit **Google**
+(Google Commerce Limited) zustande, nicht mit uns. Es gelten die
+[Nutzungsbedingungen von Google Play](https://play.google.com/about/play-terms/).
+Abrechnung, Rechnung, Widerruf und Kündigung laufen über Ihr Google-Konto.
+Fragen zum Produkt selbst beantworten wir gerne unter der unten genannten
+Adresse.
+
+**Das Abo.** Capture und Admin bieten das Abo in Google Play monatlich oder
+jährlich an. Es wird über Ihr Google-Konto abgerechnet und **verlängert sich
+automatisch**, bis Sie es kündigen; die Bindung beträgt nie mehr als eine
+Abrechnungsperiode. Läuft ein Abo aus, verlieren Sie nichts: Die App fällt auf
+den kostenlosen Umfang zurück und löscht nichts. Der Viewer ist kostenlos und
+hat kein Abo.
+
+**Kündigen.** Ein Abo kündigen Sie in Google Play unter „Zahlungen und Abos“ →
+„Abos“ oder direkt hier:
+
+[play.google.com/store/account/subscriptions](https://play.google.com/store/account/subscriptions)
+
+In der Regel wirkt die Kündigung zum Ende der laufenden Abrechnungsperiode; die
+Einzelheiten regelt Google. Die App zu deinstallieren kündigt das Abo nicht.
+
+**Rückerstattung.** Eine Erstattung beantragen Sie bei Google Play; es gelten
+die [Erstattungsrichtlinien von Google Play](https://support.google.com/googleplay/answer/2479637).
+Wir haben keinen Zugriff auf Ihre Zahlungsdaten. Schreiben Sie uns trotzdem,
+wenn etwas nicht stimmt: Wir können den Fehler beheben und eine Erstattung über
+Google Play prüfen.
 
 ## Falls dieses Projekt endet
 

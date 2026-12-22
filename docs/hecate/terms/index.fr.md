@@ -10,7 +10,7 @@ texte fait juridiquement foi.*
 
 ## Ce qu'est Hecate
 
-Hecate est une famille d'applications pour iPhone, iPad et Apple TV qui saisit
+Hecate est une famille d'applications pour iPhone, iPad, Apple TV et Android qui saisit
 des objets physiques à partir d'un **profil** configurable, les localise et les
 diffuse en **MQTT** vers un broker de votre choix.
 
@@ -30,7 +30,8 @@ par nous ne compléterait pas celle d'Apple, elle entrerait en concurrence avec
 elle — et devrait être vérifiée par un juriste avant d'améliorer quoi que ce
 soit. Le champ prévu pour un CLUF propre dans App Store Connect reste donc
 vide ; c'est précisément alors que le contrat standard d'Apple s'applique.
-**Cette page explique, elle ne remplace rien.**
+**Cette page explique, elle ne remplace rien.** Pour les
+apps issues de Google Play, voir [Google Play (Android)](#google-play-android).
 
 ## L'offre gratuite
 
@@ -61,7 +62,7 @@ avez déjà créé.
 
 ## Avec qui le contrat est conclu
 
-Les applications Hecate sont distribuées exclusivement via l'**App Store**.
+Sur iPhone, iPad et Apple TV, les applications Hecate sont distribuées via l'**App Store**.
 Un achat ou un abonnement y est conclu avec **Apple**, et non avec nous.
 La facturation, les factures, la rétractation et la résiliation passent donc
 par votre compte Apple. Pour toute question sur le produit lui-même,
@@ -89,6 +90,41 @@ Les achats passent entièrement par Apple ; seul Apple peut donc les rembourser
 vos données de paiement ni aucun moyen d'annuler un paiement. Écrivez-nous
 quand même si quelque chose ne va pas : nous pouvons corriger le défaut, même
 si nous ne pouvons pas déplacer l'argent.
+
+## Google Play (Android)
+
+Hecate Capture, Hecate Admin et Hecate Viewer sont disponibles pour Android via
+**Google Play**. Les mêmes principes s'y appliquent que sur l'App Store, sauf
+que c'est **Google** qui facture, et non Apple.
+
+**Distribution.** Un achat ou un abonnement sur Google Play est conclu avec
+**Google** (Google Commerce Limited), et non avec nous. Les
+[Conditions d'utilisation de Google Play](https://play.google.com/about/play-terms/)
+s'appliquent. La facturation, les factures, la rétractation et la résiliation
+passent par votre compte Google. Pour toute question sur le produit lui-même,
+écrivez-nous à l'adresse ci-dessous.
+
+**L'abonnement.** Capture et Admin proposent l'abonnement sur Google Play au
+mois ou à l'année. Il est facturé via votre compte Google et **se renouvelle
+automatiquement** jusqu'à sa résiliation ; vous n'êtes jamais engagé au-delà
+d'une période de facturation. À l'expiration, vous ne perdez rien : l'app
+revient à l'offre gratuite et ne supprime rien. Le Viewer est gratuit et n'a
+pas d'abonnement.
+
+**Résilier.** Vous résiliez un abonnement dans Google Play, sous « Paiements et
+abonnements » → « Abonnements », ou directement ici :
+
+[play.google.com/store/account/subscriptions](https://play.google.com/store/account/subscriptions)
+
+En règle générale, la résiliation prend effet à la fin de la période de
+facturation en cours ; Google en fixe les détails. Désinstaller l'app ne
+résilie pas l'abonnement.
+
+**Remboursement.** Vous demandez un remboursement auprès de Google Play ; les
+[règles de remboursement de Google Play](https://support.google.com/googleplay/answer/2479637)
+s'appliquent. Nous n'avons pas accès à vos données de paiement. Écrivez-nous
+quand même si quelque chose ne va pas : nous pouvons corriger le défaut et
+examiner un remboursement via Google Play.
 
 ## Si ce projet s'arrête
 

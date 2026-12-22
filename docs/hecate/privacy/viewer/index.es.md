@@ -1,7 +1,9 @@
-# Política de privacidad — Hecate para Apple TV
+# Política de privacidad — Hecate Viewer (Apple TV y Android)
 
 **Fecha de entrada en vigor:** 2026-06-18
 **Desarrollador:** Matthias Morath
+
+*Esta página cubre Hecate Viewer en Apple TV y en Android. Las secciones hasta «Sus opciones» describen Apple TV; lo que cambia en Android está en [Android (Google Play)](#android-google-play).*
 
 La aplicación de Hecate para Apple TV es un **visor de solo lectura**. Se
 conecta a un broker MQTT que usted configura y **muestra** los activos
@@ -50,6 +52,39 @@ que eliminar más allá de los ajustes de conexión al broker, que usted puede
 cambiar o eliminar en el dispositivo en cualquier momento. Los datos de
 activos mostrados se rigen por las reglas de retención y de acceso de *su*
 broker.
+
+## Android (Google Play)
+
+Hecate Viewer para Android es gratuito en **Google Play**. Como arriba, solo lee
+de su broker y no publica nada allí. No hay suscripción, ni servidor de
+licencias, ni cuenta. A diferencia de Apple TV:
+
+- **Su ubicación (opcional):** si lo permite, el mapa muestra su posición como
+  un punto («usted está aquí»). La ubicación se queda en el dispositivo y no se
+  envía a ningún sitio, ni al broker ni a nosotros. Sin permiso, el Viewer
+  funciona por completo.
+- **Cámara (opcional):** solo para escanear un código QR (p. ej. configuración o
+  un Apple TV). Las imágenes se decodifican en el dispositivo y nunca se guardan
+  ni se envían.
+- **Enviar a un Apple TV (opcional):** si lo elige, la configuración del broker,
+  contraseña incluida, se envía **una sola vez**, cifrada (ChaCha20-Poly1305),
+  por su **red local** directamente al Apple TV cuyo código QR escaneó, ni por
+  Internet ni a través de nosotros.
+- **Almacenamiento:** el Viewer mantiene los assets recibidos solo en memoria.
+  La contraseña del broker está cifrada con una clave no exportable en el
+  **Android Keystore**; la copia de seguridad automática de Android está
+  desactivada para la app.
+
+### El mapa
+
+El mapa en vivo muestra los assets con ubicación sobre teselas vectoriales de **OpenFreeMap**, operado por Hyperknot
+Software Kft. (Hungría, UE); Cloudflare puede servir de CDN. Cada solicitud de
+tesela indica al servicio de mapas el área mostrada y, con ella, aproximadamente
+dónde están los assets mostrados y, si el mapa la muestra, su propia ubicación, además de, como toda solicitud en la red, su dirección IP. No se envían
+datos de assets ni ningún identificador nuestro. Según OpenFreeMap, las
+direcciones IP no se registran, salvo temporalmente, hasta 30 días, en
+incidentes de seguridad. El mapa lo dibuja la biblioteca de código abierto
+MapLibre Native, sin telemetría.
 
 ## Menores
 

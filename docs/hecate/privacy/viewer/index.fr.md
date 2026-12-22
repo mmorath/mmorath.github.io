@@ -1,7 +1,9 @@
-# Politique de confidentialité — Hecate pour Apple TV
+# Politique de confidentialité — Hecate Viewer (Apple TV et Android)
 
 **Date d'effet :** 18/06/2026
 **Développeur :** Matthias Morath
+
+*Cette page couvre Hecate Viewer sur Apple TV et sur Android. Les sections jusqu'à « Vos choix » décrivent l'Apple TV ; ce qui diffère sur Android figure sous [Android (Google Play)](#android-google-play).*
 
 L'application Hecate pour Apple TV est un **viewer en lecture seule**. Elle se
 connecte à un broker MQTT que vous configurez et **affiche** les actifs qui y
@@ -50,6 +52,38 @@ Comme le viewer ne collecte rien, il n'y a rien à refuser, exporter ou
 supprimer — hormis les réglages de connexion au broker, que vous pouvez
 modifier ou retirer de l'appareil à tout moment. Les données affichées
 relèvent des règles de rétention et d'accès de *votre* broker.
+
+## Android (Google Play)
+
+Hecate Viewer pour Android est gratuit sur **Google Play**. Comme ci-dessus, il
+lit uniquement depuis votre broker et n'y publie rien. Il n'y a ni abonnement,
+ni serveur de licences, ni compte. Contrairement à l'Apple TV :
+
+- **Votre position (facultatif) :** si vous l'autorisez, la carte affiche votre
+  position sous forme de point (« vous êtes ici »). La position reste sur
+  l'appareil et n'est envoyée nulle part, ni au broker ni à nous. Sans
+  autorisation, le Viewer fonctionne entièrement.
+- **Caméra (facultatif) :** uniquement pour scanner un QR code (par ex.
+  configuration ou Apple TV). Les images sont décodées sur l'appareil et ne sont
+  jamais enregistrées ni envoyées.
+- **Envoyer vers une Apple TV (facultatif) :** si vous le choisissez, la
+  configuration du broker, mot de passe compris, est envoyée **une seule fois**,
+  chiffrée (ChaCha20-Poly1305), par votre **réseau local** directement à l'Apple
+  TV dont vous avez scanné le QR code, ni par Internet ni par nous.
+- **Stockage :** le Viewer garde les assets reçus uniquement en mémoire. Le mot
+  de passe du broker est chiffré avec une clé non exportable dans l'**Android
+  Keystore** ; la sauvegarde automatique d'Android est désactivée pour l'app.
+
+### La carte
+
+La carte en direct affiche les assets dotés d'une position sur des tuiles vectorielles d'**OpenFreeMap**, exploité par Hyperknot
+Software Kft. (Hongrie, UE) ; Cloudflare peut servir de CDN. Chaque requête de
+tuile indique au service cartographique la zone affichée, et donc
+approximativement où se trouvent les assets affichés et, si la carte l'affiche, votre propre position, ainsi que, comme toute requête sur le réseau, votre
+adresse IP. Aucune donnée d'asset ni aucun identifiant de notre part n'est
+transmis. Selon OpenFreeMap, les adresses IP ne sont pas journalisées, sauf
+temporairement, jusqu'à 30 jours, lors d'incidents de sécurité. La carte est
+dessinée par la bibliothèque libre MapLibre Native, sans télémétrie.
 
 ## Enfants
 
