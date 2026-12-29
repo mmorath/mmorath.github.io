@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hecate — universal, profile-driven geo-referencing of physical objects">
+        <meta name="description" content="Política de privacidad de Hecate Viewer para Android: solo lectura, mapa de OpenFreeMap, ubicación y cámara solo con su permiso, activos solo en memoria.">
       
       
         <meta name="author" content="Matthias Morath">
@@ -19,7 +19,7 @@
     
     
       
-        <title>Política de privacidad — Hecate Viewer (Apple TV y Android) - Hecate</title>
+        <title>Política de privacidad — Hecate Viewer (Android) - Hecate</title>
       
     
     
@@ -86,7 +86,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#politica-de-privacidad-hecate-viewer-apple-tv-y-android" class="md-skip">
+        <a href="#politica-de-privacidad-hecate-viewer-android" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Política de privacidad — Hecate Viewer (Apple TV y Android)
+              Política de privacidad — Hecate Viewer (Android)
             
           </span>
         </div>
@@ -965,27 +965,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#que-muestra" class="md-nav__link">
+  <a href="#permisos-almacenamiento-y-transmision" class="md-nav__link">
     <span class="md-ellipsis">
-      Qué muestra
+      Permisos, almacenamiento y transmisión
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#adonde-van-los-datos" class="md-nav__link">
+  <a href="#el-mapa" class="md-nav__link">
     <span class="md-ellipsis">
-      Adónde van los datos
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#almacenamiento-y-seguridad" class="md-nav__link">
-    <span class="md-ellipsis">
-      Almacenamiento y seguridad
+      El mapa
     </span>
   </a>
   
@@ -1001,26 +992,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#android-google-play" class="md-nav__link">
+  <a href="#informe-de-soporte" class="md-nav__link">
     <span class="md-ellipsis">
-      Android (Google Play)
+      Informe de soporte
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Android (Google Play)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#el-mapa" class="md-nav__link">
-    <span class="md-ellipsis">
-      El mapa
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1058,71 +1034,56 @@
 
 
 
-<h1 id="politica-de-privacidad-hecate-viewer-apple-tv-y-android">Política de privacidad — Hecate Viewer (Apple TV y Android)</h1>
-<p><strong>Fecha de entrada en vigor:</strong> 2026-06-18
+<h1 id="politica-de-privacidad-hecate-viewer-android">Política de privacidad — Hecate Viewer (Android)</h1>
+<p><strong>Fecha de entrada en vigor:</strong> 2026-12-29
 <strong>Desarrollador:</strong> Matthias Morath</p>
-<p><em>Esta página cubre Hecate Viewer en Apple TV y en Android. Las secciones hasta «Sus opciones» describen Apple TV; lo que cambia en Android está en <a href="#android-google-play">Android (Google Play)</a>.</em></p>
-<p>La aplicación de Hecate para Apple TV es un <strong>visor de solo lectura</strong>. Se
-conecta a un broker MQTT que usted configura y <strong>muestra</strong> los activos
-publicados en él. Es un suscriptor, no un sensor.</p>
+<div class="admonition info">
+<p class="admonition-title">¿Otro visor?</p>
+<p>Hay políticas propias para <a href="../viewer-ios/">iPhone y iPad</a>, para
+<a href="../viewer-tvos/">Apple TV</a> y para
+<a href="../viewer-desktop/">Windows, macOS y Linux</a>.</p>
+</div>
+<p>Hecate Viewer para Android es gratuito en <strong>Google Play</strong>. Solo lee de su broker
+y no publica nada allí. No hay suscripción, ni servidor de licencias, ni cuenta.</p>
 <h2 id="que-recopilamos">Qué recopilamos</h2>
-<p><strong>Nada.</strong> El visor:</p>
+<p><strong>Nada sobre usted.</strong> El visor:</p>
 <ul>
-<li>no tiene <strong>cámara</strong> y no captura imágenes;</li>
-<li>no solicita <strong>ubicación</strong> y no registra datos GPS;</li>
 <li>no tiene <strong>cuentas de usuario</strong> y no pide información personal;</li>
-<li>no ejecuta <strong>ninguna analítica, publicidad ni rastreo de terceros</strong> de
-  ningún tipo.</li>
+<li>no ejecuta <strong>ninguna analítica, publicidad ni rastreo de terceros</strong>; lo que envía
+  Google ML Kit se describe más abajo.</li>
 </ul>
 <p>No existe <strong>ningún backend alojado operado por el desarrollador</strong>. El
 desarrollador no recibe ninguno de sus datos.</p>
-<h2 id="que-muestra">Qué muestra</h2>
-<p>La aplicación se <strong>suscribe</strong> al broker que usted le indica y muestra los
-datos de activos que recibe — los objetos, su estado y cualquier información
-de ubicación o de perfil que el broker ya contiene. Esos datos se crean en
-otro lugar (con la aplicación de captura) y se rigen por completo por <strong>su</strong>
-broker y sus permisos. El visor ni los crea ni los almacena de forma
-persistente; presenta el flujo en vivo mientras está en ejecución.</p>
-<h2 id="adonde-van-los-datos">Adónde van los datos</h2>
-<p>A ningún sitio nuevo. El visor solo <strong>lee</strong> de su broker. Nunca publica, nunca
-escribe y nunca transmite datos al desarrollador ni a terceros.</p>
-<h2 id="almacenamiento-y-seguridad">Almacenamiento y seguridad</h2>
-<ul>
-<li>La aplicación conserva en el dispositivo únicamente los <strong>ajustes de
-  conexión al broker</strong> que usted introduce, para poder reconectarse. Cualquier
-  contraseña se guarda en el llavero (Keychain) de la plataforma, nunca en
-  texto plano y nunca se escribe en los registros.</li>
-<li>Las conexiones con el broker pueden usar <strong>TLS</strong> (<code>mqtts</code>), de modo que los
-  datos en tránsito van cifrados.</li>
-</ul>
-<h2 id="sus-opciones">Sus opciones</h2>
-<p>Como el visor no recopila nada, no hay nada de lo que desistir, que exportar o
-que eliminar más allá de los ajustes de conexión al broker, que usted puede
-cambiar o eliminar en el dispositivo en cualquier momento. Los datos de
-activos mostrados se rigen por las reglas de retención y de acceso de <em>su</em>
-broker.</p>
-<h2 id="android-google-play">Android (Google Play)</h2>
-<p>Hecate Viewer para Android es gratuito en <strong>Google Play</strong>. Como arriba, solo lee
-de su broker y no publica nada allí. No hay suscripción, ni servidor de
-licencias, ni cuenta. A diferencia de Apple TV:</p>
+<h2 id="permisos-almacenamiento-y-transmision">Permisos, almacenamiento y transmisión</h2>
 <ul>
 <li><strong>Su ubicación (opcional):</strong> si lo permite, el mapa muestra su posición como
-  un punto («usted está aquí»). La ubicación se queda en el dispositivo y no se
-  envía a ningún sitio, ni al broker ni a nosotros. Sin permiso, el Viewer
+  un punto («usted está aquí»). La ubicación no va ni al broker ni a nosotros;
+  lo que sabe el servicio de mapas está en «El mapa». Sin permiso, el Viewer
   funciona por completo.</li>
 <li><strong>Cámara (opcional):</strong> solo para escanear un código QR (p. ej. configuración o
   un Apple TV). Las imágenes se decodifican en el dispositivo y nunca se guardan
   ni se envían.</li>
+<li><strong>Google ML Kit:</strong> lee los códigos en el dispositivo y no envía a Google ni
+  imágenes ni el contenido de los códigos. <a href="https://developers.google.com/ml-kit/android-data-disclosure">Según Google</a>,
+  sí le envía datos técnicos de uso y de diagnóstico: datos del dispositivo y de
+  la app, un identificador de esta instalación, valores de rendimiento y códigos
+  de error.</li>
+<li><strong>Broker:</strong> las conexiones pueden usar <strong>TLS</strong> (<code>mqtts</code>); entonces sus datos van
+  cifrados en tránsito.</li>
 <li><strong>Enviar a un Apple TV (opcional):</strong> si lo elige, la configuración del broker,
   contraseña incluida, se envía <strong>una sola vez</strong>, cifrada (ChaCha20-Poly1305),
   por su <strong>red local</strong> directamente al Apple TV cuyo código QR escaneó, ni por
   Internet ni a través de nosotros.</li>
 <li><strong>Almacenamiento:</strong> el Viewer mantiene los assets recibidos solo en memoria.
-  La contraseña del broker está cifrada con una clave no exportable en el
-  <strong>Android Keystore</strong>; la copia de seguridad automática de Android está
-  desactivada para la app.</li>
+  Borra un asset cuando vence su tiempo de visualización tras el último mensaje,
+  24 horas por defecto; al cerrar la app desaparecen todos. Guarda en caché en
+  el dispositivo los documentos de perfil de su broker; su contenido lo decide
+  quien los publica. El registro de eventos permanece en el dispositivo. La
+  contraseña del broker está cifrada con una clave no exportable en el <strong>Android
+  Keystore</strong>; la copia de seguridad automática de Android está desactivada para
+  la app.</li>
 </ul>
-<h3 id="el-mapa">El mapa</h3>
+<h2 id="el-mapa">El mapa</h2>
 <p>El mapa en vivo muestra los assets con ubicación sobre teselas vectoriales de <strong>OpenFreeMap</strong>, operado por Hyperknot
 Software Kft. (Hungría, UE); Cloudflare puede servir de CDN. Cada solicitud de
 tesela indica al servicio de mapas el área mostrada y, con ella, aproximadamente
@@ -1131,6 +1092,38 @@ datos de assets ni ningún identificador nuestro. Según OpenFreeMap, las
 direcciones IP no se registran, salvo temporalmente, hasta 30 días, en
 incidentes de seguridad. El mapa lo dibuja la biblioteca de código abierto
 MapLibre Native, sin telemetría.</p>
+<h2 id="sus-opciones">Sus opciones</h2>
+<p>Puede conceder, rechazar o revocar la ubicación y la cámara en cualquier momento
+en los ajustes de Android; una configuración de broker y su contraseña se eliminan
+en los ajustes de la app. Los datos de activos mostrados se rigen por las reglas
+de retención y de acceso de <em>su</em> broker.</p>
+<h2 id="informe-de-soporte">Informe de soporte</h2>
+<p>Hay una única excepción a todo lo anterior, y la decisión es suya cada vez:</p>
+<p>Cuando elige «Notificar el error» o «Enviar a Hecate» en la app, esta crea un
+informe sobre el problema. Contiene la app y su versión, el tipo de dispositivo
+y la versión del sistema, el idioma, la región y la zona horaria, su plan y los
+eventos de la última hora. Se añaden sus
+respuestas a dos preguntas opcionales y, si desea una respuesta, su dirección de
+respuesta. Las contraseñas, credenciales, direcciones de broker, topics,
+identificadores de activos y de dispositivos, fotos,
+ubicaciones y valores capturados no se incluyen o se ocultan antes. Los archivos
+de licencia no se incluyen nunca.</p>
+<p>Usted ve el informe completo antes de que salga de su dispositivo y lo envía
+usted mismo desde su programa de correo a support@hecateapps.com. La app no
+envía nada por sí sola. No hay telemetría ni datos de uso.</p>
+<p>El correo llega al buzón de Hecate y se incorpora a nuestro sistema de tickets
+(Odoo), que un proveedor de alojamiento opera para nosotros. Allí se crea un
+ticket con los datos del informe para que podamos atender su consulta. Un
+informe que no puede procesarse (dañado, demasiado grande, contradictorio) se
+retiene como máximo 30 días y después se elimina. Eliminamos el informe del
+ticket 24 meses después de cerrar su consulta.</p>
+<p>Incluso un informe con datos ocultos no es anónimo: su dirección de correo y su
+dirección de respuesta son datos personales o pueden vincularse a una persona. El correo viaja cifrado, pero no de extremo a extremo.</p>
+<p>La base jurídica es el art. 6, apdo. 1, letra b) del RGPD cuando consulta como
+cliente con contrato; en otro caso la letra f) (nuestro interés legítimo en
+responder a su consulta). Sus derechos de acceso, rectificación y supresión no
+cambian; escriba a info@hecateapps.com.</p>
+<p>Cómo es el informe, paso a paso: <a href="https://hecateapps.tertius.agenterp.com/es/hecate/support/report/">Cómo funciona el informe de la app</a>.</p>
 <h2 id="menores">Menores</h2>
 <p>Hecate es una utilidad profesional/de campo y no está dirigida a menores.</p>
 <h2 id="cambios-en-esta-politica">Cambios en esta política</h2>
@@ -1142,6 +1135,9 @@ actualizará.</p>
 
 
 
+
+  
+  
 
 
 

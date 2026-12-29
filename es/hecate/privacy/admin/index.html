@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hecate — universal, profile-driven geo-referencing of physical objects">
+        <meta name="description" content="Política de privacidad de Hecate Admin: sin ubicación ni backend, cámara solo para escanear; la contraseña del broker queda en el almacén seguro del dispositivo.">
       
       
         <meta name="author" content="Matthias Morath">
@@ -894,9 +894,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#informes-de-diagnostico-que-usted-nos-envia" class="md-nav__link">
+  <a href="#informe-de-soporte" class="md-nav__link">
     <span class="md-ellipsis">
-      Informes de diagnóstico que usted nos envía
+      Informe de soporte
     </span>
   </a>
   
@@ -967,6 +967,15 @@
   <a href="#adonde-van-los-datos_1" class="md-nav__link">
     <span class="md-ellipsis">
       Adónde van los datos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#informe-de-soporte_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Informe de soporte
     </span>
   </a>
   
@@ -1241,9 +1250,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#informes-de-diagnostico-que-usted-nos-envia" class="md-nav__link">
+  <a href="#informe-de-soporte" class="md-nav__link">
     <span class="md-ellipsis">
-      Informes de diagnóstico que usted nos envía
+      Informe de soporte
     </span>
   </a>
   
@@ -1314,6 +1323,15 @@
   <a href="#adonde-van-los-datos_1" class="md-nav__link">
     <span class="md-ellipsis">
       Adónde van los datos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#informe-de-soporte_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Informe de soporte
     </span>
   </a>
   
@@ -1404,25 +1422,29 @@
 
 
 <h1 id="politica-de-privacidad-hecate-admin">Política de privacidad — Hecate Admin</h1>
-<p><strong>Fecha de entrada en vigor:</strong> 2026-06-18
+<p><strong>Fecha de entrada en vigor:</strong> 2026-12-29
 <strong>Desarrollador:</strong> Matthias Morath</p>
 <p>Hecate Admin es una <strong>herramienta de redacción</strong>. Se utiliza para crear y
 publicar los <strong>perfiles</strong> que configuran la aplicación de captura y para
-establecer la conexión con su broker MQTT. No es una aplicación de
-recopilación de datos.</p>
+establecer la conexión con su broker MQTT. No es una aplicación de recopilación
+de datos. Lo que envía Google ML Kit en la app de Android se describe en
+<a href="#android">Android</a>.</p>
 <h2 id="que-recopilamos">Qué recopilamos</h2>
-<p><strong>Ni telemetría ni datos personales.</strong> La aplicación de administración:</p>
+<p><strong>Nada sobre usted.</strong> La aplicación de administración:</p>
 <ul>
-<li>no solicita <strong>ubicación</strong> y no tiene <strong>cámara</strong>;</li>
+<li>no solicita <strong>ubicación</strong>;</li>
+<li>usa la <strong>cámara únicamente</strong> cuando usted escanea un código, por ejemplo un
+  código QR de configuración o de perfil; las imágenes no se guardan ni se
+  envían;</li>
 <li>no ejecuta <strong>ninguna analítica, publicidad ni rastreo de terceros</strong>;</li>
 <li>no envía <strong>nada</strong> al desarrollador — no existe <strong>ningún backend alojado</strong>.</li>
 </ul>
 <h2 id="que-maneja">Qué maneja</h2>
 <ul>
-<li><strong>Los perfiles que usted redacta.</strong> Un perfil describe los campos y los
-  pasos de un flujo de captura. Los perfiles son <strong>configuración, no datos
-  personales</strong>, y <strong>no deben contener secretos</strong> — son ampliamente legibles
-  por los dispositivos que se suscriben a ellos.</li>
+<li><strong>Los perfiles que usted redacta.</strong> Un perfil describe los campos y los pasos
+  de un flujo de captura. Los perfiles son <strong>configuración</strong>; su contenido lo
+  decide usted. <strong>No deben contener secretos</strong> — son ampliamente legibles por
+  los dispositivos que se suscriben a ellos.</li>
 <li><strong>Las credenciales del broker.</strong> Para publicar perfiles, la aplicación se
   conecta a <strong>su</strong> broker MQTT con credenciales de administrador. La
   contraseña se guarda en el <strong>llavero (Keychain)</strong> de la plataforma — nunca
@@ -1431,17 +1453,22 @@ recopilación de datos.</p>
   autenticarse ante su broker.</li>
 </ul>
 <h2 id="adonde-van-los-datos">Adónde van los datos</h2>
-<p>El único destino de red es el <strong>broker MQTT que usted configura</strong>. La
-aplicación de administración publica allí los perfiles (como mensajes
-retenidos, <em>retained</em>) por indicación suya. No transmite nada al desarrollador
-ni a terceros, y no hay publicidad, elaboración de perfiles ni rastreo entre
-aplicaciones.</p>
+<p>Sus perfiles van únicamente al <strong>broker MQTT que usted configura</strong>. La
+aplicación de administración los publica allí (como mensajes retenidos,
+<em>retained</em>) por indicación suya. «Probar conexión» envía al broker un pequeño
+mensaje de prueba sin sus datos, que el broker no conserva. En los dispositivos
+Apple, la compra de Admin Pro la gestiona el App Store; nosotros no vemos datos
+de pago. La aplicación no transmite nada al desarrollador, y no hay publicidad,
+elaboración de perfiles ni rastreo entre aplicaciones.</p>
 <h2 id="almacenamiento-y-seguridad">Almacenamiento y seguridad</h2>
 <ul>
 <li>Los perfiles y los ajustes de conexión se almacenan <strong>en su dispositivo</strong>.</li>
 <li>La <strong>contraseña del broker se guarda en el llavero (Keychain)</strong>.</li>
 <li>Las conexiones con el broker pueden usar <strong>TLS</strong> (<code>mqtts</code>), de modo que los
   datos en tránsito van cifrados.</li>
+<li>El <strong>registro de eventos</strong> permanece en el dispositivo. No contiene contraseñas,
+  pero puede citar el nombre, la dirección y los topics de un broker e
+  identificadores de perfiles.</li>
 </ul>
 <h2 id="sus-opciones">Sus opciones</h2>
 <ul>
@@ -1450,26 +1477,38 @@ aplicaciones.</p>
 <li><strong>Perfiles:</strong> usted los redacta, los publica y los retira; retirar un perfil
   borra su mensaje retenido en su broker.</li>
 </ul>
-<h2 id="informes-de-diagnostico-que-usted-nos-envia">Informes de diagnóstico que usted nos envía</h2>
-<p>Hay una única excepción a todo lo anterior, y la decisión es suya cada vez: en
-<strong>Ajustes → Registro de eventos</strong> puede <strong>enviarnos</strong> un informe si desea ayuda.
-Nunca ocurre por sí solo.</p>
-<ul>
-<li>Usted ve el informe <strong>completo</strong> antes de que salga del dispositivo: nada se
-  añade después de esa pantalla.</li>
-<li>Usted decide <strong>en cada ocasión</strong>.</li>
-<li>Lo envía desde <strong>su propia aplicación de correo</strong>. La app no envía nada en
-  segundo plano; no existe ningún servidor nuestro al que pudiera enviarlo.</li>
-<li>Contiene: dispositivo y versión del sistema, versión de la app y del núcleo,
-  su plan (free/pro) y líneas de registro. <strong>Nunca</strong> fotos, ubicaciones,
-  contraseñas, tokens ni credenciales del broker: los patrones correspondientes
-  se sustituyen antes del envío.</li>
-<li>Un <strong>comentario</strong> y una <strong>dirección de respuesta</strong> son opcionales. Usamos la
-  dirección únicamente para responder a ese informe.</li>
-</ul>
-<p>Si prefiere quedarse el informe o dárselo a su propio departamento de TI:
-«Compartir …» en la misma pantalla se lo entrega como archivo de texto, sin que
-nosotros veamos nada.</p>
+<h2 id="informe-de-soporte">Informe de soporte</h2>
+<p>Hay una única excepción a todo lo anterior, y la decisión es suya cada vez:</p>
+<p>Cuando elige «Notificar el error» o «Enviar a Hecate» en la app, esta crea un
+informe sobre el problema. Contiene la app y su versión, el tipo de dispositivo
+y la versión del sistema, el idioma, la región y la zona horaria, su plan, los
+eventos de la última hora y, si usa una licencia flotante de su empresa, un
+identificador de soporte aleatorio del pool de licencias. Se añaden sus
+respuestas a dos preguntas opcionales y, si desea una respuesta, su dirección de
+respuesta. Las contraseñas, credenciales, direcciones de broker, topics,
+identificadores de activos y de dispositivos, nombres de perfiles, fotos,
+ubicaciones y valores capturados no se incluyen o se ocultan antes. Los archivos
+de licencia no se incluyen nunca.</p>
+<p>Usted ve el informe completo antes de que salga de su dispositivo y lo envía
+usted mismo desde su programa de correo a support@hecateapps.com. La app no
+envía nada por sí sola. No hay telemetría ni datos de uso.</p>
+<p>El correo llega al buzón de Hecate y se incorpora a nuestro sistema de tickets
+(Odoo), que un proveedor de alojamiento opera para nosotros. Allí se crea un
+ticket con los datos del informe para que podamos atender su consulta. Un
+informe que no puede procesarse (dañado, demasiado grande, contradictorio) se
+retiene como máximo 30 días y después se elimina. Eliminamos el informe del
+ticket 24 meses después de cerrar su consulta.</p>
+<p>Incluso un informe con datos ocultos no es anónimo: su dirección de correo, su
+dirección de respuesta y el identificador de soporte son datos personales o
+pueden vincularse a una persona. El identificador de soporte no es ni una clave
+ni una contraseña. No concede licencia, acceso ni información; solo lo usamos
+para asignar provisionalmente su consulta al pool de licencias de su empresa, y
+una persona lo confirma. El correo viaja cifrado, pero no de extremo a extremo.</p>
+<p>La base jurídica es el art. 6, apdo. 1, letra b) del RGPD cuando consulta como
+cliente con contrato; en otro caso la letra f) (nuestro interés legítimo en
+responder a su consulta). Sus derechos de acceso, rectificación y supresión no
+cambian; escriba a info@hecateapps.com.</p>
+<p>Cómo es el informe, paso a paso: <a href="https://hecateapps.tertius.agenterp.com/es/hecate/support/report/">Cómo funciona el informe de la app</a>.</p>
 <h2 id="android">Android</h2>
 <p>Hecate Admin para Android está disponible en <strong>Google Play</strong>. Todo lo anterior
 se aplica también allí, con estas diferencias:</p>
@@ -1479,12 +1518,17 @@ se aplica también allí, con estas diferencias:</p>
   se decodifican en el dispositivo y nunca se guardan ni se envían. Una imagen
   de la galería se elige con el selector de fotos del sistema, que no necesita
   permiso.</li>
+<li><strong>Google ML Kit:</strong> lee los códigos en el dispositivo y no envía a Google ni
+  imágenes ni el contenido de los códigos. <a href="https://developers.google.com/ml-kit/android-data-disclosure">Según Google</a>,
+  sí le envía datos técnicos de uso y de diagnóstico: datos del dispositivo y de
+  la app, un identificador de esta instalación, valores de rendimiento y códigos
+  de error.</li>
 <li><strong>Sin ubicación:</strong> la app no pide su ubicación.</li>
 <li><strong>Contraseña del broker:</strong> cifrada con una clave no exportable en el
   <strong>Android Keystore</strong>, nunca en texto plano. La copia de seguridad automática
   de Android (Google Drive, transferencia entre dispositivos) está desactivada
   para la app.</li>
-<li><strong>Destinos de red:</strong> su broker, Google Play para la suscripción y, si su
+<li><strong>Destinos de red:</strong> su broker, Google (Play para la suscripción, ML Kit como arriba) y, si su
   empresa lo opera, su servidor de licencias. Admin no tiene mapa.</li>
 </ul>
 <h3 id="suscripcion-a-traves-de-google-play">Suscripción a través de Google Play</h3>
@@ -1524,15 +1568,56 @@ como teclado o como puerto serie; la aplicación solo lee lo que este le envía.
 <h3 id="adonde-van-los-datos_1">Adónde van los datos</h3>
 <p>Las capturas y los perfiles van únicamente al broker MQTT que usted introduce —
 cifrados con TLS, salvo que usted mismo desactive TLS para un broker sin
-cifrado. No hay backend de Hecate ni servicios de terceros de análisis,
-publicidad o rastreo. La licencia se comprueba sin red. Lo que ocurra con los
-datos una vez en su broker lo decide su operador, no Hecate. Un registro de eventos solo llega a
-Hecate si usted mismo lo envía desde su programa de correo, después de verlo
-completo (véase «Condiciones y privacidad»).</p>
+cifrado. En cada conexión, la aplicación deja allí un mensaje de estado: en
+línea o desconectada, la aplicación, sus versiones, el sistema operativo y un
+identificador aleatorio. El broker conserva este mensaje. «Probar conexión» le
+envía un pequeño mensaje de prueba sin sus datos, que el broker no conserva. No
+hay backend de Hecate ni servicios de terceros de análisis, publicidad o
+rastreo. Un archivo de licencia se comprueba sin red. Si su empresa opera un
+servidor de licencias, la aplicación le pide un puesto a través de una conexión
+cifrada con TLS y solo le comunica la aplicación, un identificador aleatorio de
+esta instalación y la clave de acceso de la configuración — ni capturas, ni
+perfiles, ni nombre de usuario o de ordenador. El servidor de licencias lo opera
+su empresa, no Hecate. Lo que ocurra con los datos una vez en su broker lo
+decide su operador, no Hecate. Un informe de soporte solo llega a Hecate si
+usted mismo lo envía desde su programa de correo a support@hecateapps.com,
+después de haberlo visto completo. En nuestro sistema se almacena como ticket
+(véase «Informe de soporte» y «Conservación y supresión»).</p>
+<h3 id="informe-de-soporte_1">Informe de soporte</h3>
+<p>Cuando elige «Notificar el error» o «Enviar a Hecate» en la app, esta crea un
+informe sobre el problema. Contiene la app y su versión, el tipo de dispositivo
+y la versión del sistema, el idioma, la región y la zona horaria, su plan, los
+eventos de la última hora y, si usa una licencia flotante de su empresa, un
+identificador de soporte aleatorio del pool de licencias. Se añaden sus
+respuestas a dos preguntas opcionales y, si desea una respuesta, su dirección de
+respuesta. Las contraseñas, credenciales, direcciones de broker, topics,
+identificadores de activos y de dispositivos, nombres de perfiles, fotos,
+ubicaciones y valores capturados no se incluyen o se ocultan antes. Los archivos
+de licencia no se incluyen nunca.</p>
+<p>Usted ve el informe completo antes de que salga de su dispositivo y lo envía
+usted mismo desde su programa de correo a support@hecateapps.com. La app no
+envía nada por sí sola. No hay telemetría ni datos de uso.</p>
+<p>El correo llega al buzón de Hecate y se incorpora a nuestro sistema de tickets
+(Odoo), que un proveedor de alojamiento opera para nosotros. Allí se crea un
+ticket con los datos del informe para que podamos atender su consulta. Un
+informe que no puede procesarse (dañado, demasiado grande, contradictorio) se
+retiene como máximo 30 días y después se elimina. Eliminamos el informe del
+ticket 24 meses después de cerrar su consulta.</p>
+<p>Incluso un informe con datos ocultos no es anónimo: su dirección de correo, su
+dirección de respuesta y el identificador de soporte son datos personales o
+pueden vincularse a una persona. El identificador de soporte no es ni una clave
+ni una contraseña. No concede licencia, acceso ni información; solo lo usamos
+para asignar provisionalmente su consulta al pool de licencias de su empresa, y
+una persona lo confirma. El correo viaja cifrado, pero no de extremo a extremo.</p>
+<p>La base jurídica es el art. 6, apdo. 1, letra b) del RGPD cuando consulta como
+cliente con contrato; en otro caso la letra f) (nuestro interés legítimo en
+responder a su consulta). Sus derechos de acceso, rectificación y supresión no
+cambian; escriba a info@hecateapps.com.</p>
 <h3 id="almacenamiento-y-seguridad_1">Almacenamiento y seguridad</h3>
-<p>Los ajustes, los perfiles, sus capturas, la licencia y el registro de eventos
-son archivos en su carpeta de usuario de este ordenador. La contraseña del
-broker se guarda en el llavero del sistema operativo — el llavero de macOS, el
+<p>Los ajustes, los perfiles, sus capturas, la licencia o el último puesto obtenido
+y el registro de eventos son archivos en su carpeta de usuario de este
+ordenador. La contraseña del broker y el acceso al servidor de licencias se
+guardan en el llavero del sistema operativo — el llavero de macOS, el
 administrador de credenciales de Windows o el Secret Service en Linux —, nunca
 en texto plano en un archivo ni en el registro. El registro de eventos permanece
 en el ordenador hasta que usted mismo lo guarde y lo entregue; las contraseñas y
@@ -1543,25 +1628,31 @@ perfil, se elimina del almacenamiento local; borrar una captura también cancela
 sus envíos pendientes. El registro de eventos guarda como máximo dos archivos de
 aproximadamente un megabyte cada uno y sobrescribe el más antiguo. Lo que ya ha
 llegado a su broker se conserva allí según su configuración; Hecate no puede
-borrarlo allí por usted.</p>
+borrarlo allí por usted. Un informe de soporte que nos ha enviado se conserva
+como ticket hasta 24 meses después de cerrar su consulta; un informe que no
+puede procesarse permanece en cuarentena como máximo 30 días. Esto no elimina
+nada en su dispositivo; de su carpeta de enviados solo puede borrarlo usted.</p>
 <h3 id="terceros">Terceros</h3>
-<p>Las aplicaciones están construidas con bibliotecas Rust de código abierto,
-entre ellas rumqttc para la conexión con el broker; la lista completa con sus
+<p>Las aplicaciones están construidas con bibliotecas Rust de código abierto, entre
+ellas rumqttc para la conexión con el broker; la lista completa con sus
 licencias está en «Acerca de». No se incluyen bibliotecas de análisis,
-publicidad ni rastreo. El único destino de red es el broker que usted
-introduce.</p>
+publicidad ni rastreo. Los únicos destinos de red son el broker que usted
+introduce y — si su empresa opera uno — su servidor de licencias.</p>
 <h3 id="sus-derechos">Sus derechos</h3>
 <p>Como sus datos están en su ordenador y en su broker, puede ejercer directamente
 la mayoría de los derechos de privacidad — ver y editar las entradas en la
 aplicación, borrarlas del ordenador y gestionar la conservación en su broker
 (acceso, rectificación, supresión). Para todo lo demás, diríjase al responsable
 indicado abajo. Según dónde resida, también tiene derecho a presentar una
-reclamación ante una autoridad de protección de datos.</p>
+reclamación ante una autoridad de protección de datos. Respecto de un informe de
+soporte que nos ha enviado, puede solicitarnos acceso, rectificación y supresión
+(info@hecateapps.com). Como la dirección del remitente de un correo no prueba
+quién lo escribió, comprobamos antes que la solicitud procede de usted.</p>
 <h3 id="responsable-y-contacto">Responsable y contacto</h3>
 <p>Hecate lo desarrolla MMM Software &amp; Consulting. Cuando ejecuta Hecate contra su
 propio broker, usted (o su organización) es responsable de los datos que
-captura. Preguntas sobre esta política: por correo a info@hecateapps.com.
-Última actualización: septiembre de 2026.</p>
+captura. Preguntas sobre esta política: por correo a info@hecateapps.com. Última
+actualización: diciembre de 2026.</p>
 <!-- desktop-privacy:end -->
 
 <h2 id="menores">Menores</h2>
@@ -1575,6 +1666,9 @@ de privacidad dentro de la aplicación se actualizarán conjuntamente.</p>
 
 
 
+
+  
+  
 
 
 

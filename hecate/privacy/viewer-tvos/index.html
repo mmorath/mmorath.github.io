@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hecate — universal, profile-driven geo-referencing of physical objects">
+        <meta name="description" content="Privacy policy of Hecate Viewer TV: a live wall display for Apple TV with no camera, no photo access, no location, no accounts and no tracking.">
       
       
         <meta name="author" content="Matthias Morath">
@@ -904,9 +904,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-two-things-it-talks-to" class="md-nav__link">
+  <a href="#the-three-things-it-talks-to" class="md-nav__link">
     <span class="md-ellipsis">
-      The two things it talks to
+      The three things it talks to
     </span>
   </a>
   
@@ -1085,9 +1085,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-two-things-it-talks-to" class="md-nav__link">
+  <a href="#the-three-things-it-talks-to" class="md-nav__link">
     <span class="md-ellipsis">
-      The two things it talks to
+      The three things it talks to
     </span>
   </a>
   
@@ -1164,7 +1164,7 @@
 
 
 <h1 id="privacy-policy-hecate-viewer-tv">Privacy Policy — Hecate Viewer TV</h1>
-<p><strong>Effective date:</strong> 2026-08-24
+<p><strong>Effective date:</strong> 2026-12-29
 <strong>Developer:</strong> Matthias Morath</p>
 <p>Hecate Viewer TV is a <strong>display</strong>. It runs on an Apple TV, connects to an MQTT
 broker you configure, and <strong>shows</strong> the assets published to it on a live wall.
@@ -1183,18 +1183,22 @@ It is a subscriber, not a sensor.</p>
 </ul>
 <p>There is <strong>no hosted backend operated by the developer</strong>. The developer receives
 none of your data.</p>
-<h2 id="the-two-things-it-talks-to">The two things it talks to</h2>
-<p>This is the whole of the app's network activity:</p>
+<h2 id="the-three-things-it-talks-to">The three things it talks to</h2>
+<p>The app uses the network for three things:</p>
 <ol>
-<li><strong>Your local network, once, to be set up.</strong> Typing on a remote is painful, so
+<li><strong>Your local network, to be set up.</strong> Typing on a remote is painful, so
    the TV never types. Instead it shows a QR code and waits on your local
    network for <strong>Hecate Viewer on your iPhone or iPad</strong> to hand it the broker
    configuration. tvOS asks your permission for local-network access the first
    time this happens; the handoff is encrypted, travels only between your two
-   devices, and reaches no server of ours. The configuration — including the
-   broker credential — goes straight into the device keychain.</li>
+   devices, and reaches no server of ours. The configuration is stored on the
+   Apple TV, the broker password in the device keychain.</li>
 <li><strong>Your MQTT broker, to subscribe.</strong> After that the app <strong>reads</strong> from the
-   broker you pointed it at, and nothing else.</li>
+   broker you pointed it at.</li>
+<li><strong>Apple, for the map.</strong> As soon as the wall shows assets, the map loads its
+   tiles from Apple. Each request tells Apple the part of the map on screen, and
+   so roughly where the assets are, and, like every request on the internet,
+   your IP address.</li>
 </ol>
 <h2 id="what-it-displays">What it displays</h2>
 <p>The app <strong>subscribes</strong> to your broker and shows the asset data it receives — the
@@ -1203,21 +1207,25 @@ broker already holds. That data is created elsewhere (by the capture app) and
 governed entirely by <strong>your</strong> broker and its permissions. Received assets are
 held <strong>in memory only</strong>; quitting the app discards them.</p>
 <h2 id="where-data-goes">Where data goes</h2>
-<p>Nowhere new. The app only <strong>reads</strong> from your broker. It never publishes, never
-writes, and never transmits data to the developer or any third party.</p>
+<p>The app only <strong>reads</strong> from your broker. It never publishes, never writes, and
+never transmits data to the developer. What Apple learns when the map loads is
+described above.</p>
 <h2 id="storage-and-security">Storage and security</h2>
 <ul>
-<li>The app keeps only the <strong>broker connection settings</strong> it was paired with, so
-  it can reconnect after a power cut without being paired again, plus a cache of
-  the broker's <strong>profile documents</strong> (workflow descriptions and their colours,
-  which carry no personal data).</li>
+<li>The app keeps the <strong>broker connection settings</strong> it was paired with, so it can
+  reconnect after a power cut without being paired again, plus a cache of the
+  broker's <strong>profile documents</strong> (workflow descriptions and their colours; what
+  they say is decided by whoever publishes them). tvOS may empty this cache, and
+  it is removed together with the broker.</li>
 <li>The broker password is held in the <strong>device keychain</strong>, never in plain text
-  and never written to logs. Diagnostic logs stay on the device and record only
-  the <em>length</em> of sensitive values, never their content.</li>
+  and never written to logs. The event log stays on the device. It contains no
+  password and no field values of assets, but it can name a broker, its address
+  and topics, the phone that sent the configuration, and asset IDs.</li>
 <li>Connections to the broker can use <strong>TLS</strong> (<code>mqtts</code>) so data in transit is
   encrypted.</li>
-<li>The app's only other stored state is display preference — which profile or
-  zone the wall is scoped to — kept in the app's own preferences.</li>
+<li>The app also stores how the wall is set up: which profile or zone it is scoped
+  to, in the device keychain; the wall's name, the display time and the demo
+  switch, in the app's own preferences.</li>
 </ul>
 <h2 id="your-choices">Your choices</h2>
 <ul>
@@ -1240,6 +1248,9 @@ writes, and never transmits data to the developer or any third party.</p>
 
 
 
+
+  
+  
 
 
 

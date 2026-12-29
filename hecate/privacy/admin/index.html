@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hecate — universal, profile-driven geo-referencing of physical objects">
+        <meta name="description" content="Privacy policy of Hecate Admin: no location and no backend, camera only for scanning; the broker password stays in the device's secure key store.">
       
       
         <meta name="author" content="Matthias Morath">
@@ -894,9 +894,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#diagnostic-reports-you-send-us" class="md-nav__link">
+  <a href="#support-report" class="md-nav__link">
     <span class="md-ellipsis">
-      Diagnostic reports you send us
+      Support report
     </span>
   </a>
   
@@ -967,6 +967,15 @@
   <a href="#where-data-goes_1" class="md-nav__link">
     <span class="md-ellipsis">
       Where data goes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#support-report_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Support report
     </span>
   </a>
   
@@ -1241,9 +1250,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#diagnostic-reports-you-send-us" class="md-nav__link">
+  <a href="#support-report" class="md-nav__link">
     <span class="md-ellipsis">
-      Diagnostic reports you send us
+      Support report
     </span>
   </a>
   
@@ -1314,6 +1323,15 @@
   <a href="#where-data-goes_1" class="md-nav__link">
     <span class="md-ellipsis">
       Where data goes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#support-report_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Support report
     </span>
   </a>
   
@@ -1404,24 +1422,27 @@
 
 
 <h1 id="privacy-policy-hecate-admin">Privacy Policy — Hecate Admin</h1>
-<p><strong>Effective date:</strong> 2026-06-18
+<p><strong>Effective date:</strong> 2026-12-29
 <strong>Developer:</strong> Matthias Morath</p>
 <p>Hecate Admin is an <strong>authoring tool</strong>. It is used to create and publish the
 <strong>profiles</strong> that configure the capture app, and to set up the connection to
-your MQTT broker. It is not a data-collection app.</p>
+your MQTT broker. It is not a data-collection app. What Google ML Kit sends in
+the Android app is described under <a href="#android">Android</a>.</p>
 <h2 id="what-we-collect">What we collect</h2>
-<p><strong>No telemetry and no personal data.</strong> The admin app:</p>
+<p><strong>Nothing about you.</strong> The admin app:</p>
 <ul>
-<li>requests <strong>no location</strong> and has <strong>no camera</strong>;</li>
+<li>requests <strong>no location</strong>;</li>
+<li>uses the <strong>camera only</strong> when you scan a code, such as a setup or profile QR
+  code; images are neither stored nor sent;</li>
 <li>runs <strong>no third-party analytics, advertising, or tracking</strong>;</li>
 <li>sends <strong>nothing</strong> to the developer — there is <strong>no hosted backend</strong>.</li>
 </ul>
 <h2 id="what-it-handles">What it handles</h2>
 <ul>
 <li><strong>Profiles you author.</strong> A profile describes the fields and steps of a capture
-  workflow. Profiles are <strong>configuration, not personal data</strong>, and <strong>must not
-  contain secrets</strong> — they are broadly readable by the devices that subscribe to
-  them.</li>
+  workflow. Profiles are <strong>configuration</strong>; what they say is up to you. They
+  <strong>must not contain secrets</strong> — they are broadly readable by the devices that
+  subscribe to them.</li>
 <li><strong>Broker credentials.</strong> To publish profiles, the app connects to <strong>your</strong> MQTT
   broker with admin credentials. The password is held in the platform
   <strong>Keychain</strong> — never in plain text, never written to a profile, a provisioning
@@ -1429,16 +1450,20 @@ your MQTT broker. It is not a data-collection app.</p>
   broker.</li>
 </ul>
 <h2 id="where-data-goes">Where data goes</h2>
-<p>The only network destination is the <strong>MQTT broker you configure</strong>. The admin app
-publishes profiles there (as retained messages) at your direction. It transmits
-nothing to the developer or any third party, and there is no advertising,
-profiling, or cross-app tracking.</p>
+<p>Your profiles go only to the <strong>MQTT broker you configure</strong>. The admin app
+publishes them there (as retained messages) at your direction. "Test connection"
+sends the broker a small test message without your data, which it does not keep.
+On Apple devices the App Store handles an Admin Pro purchase; we see no payment
+details. The app transmits nothing to the developer, and there is no
+advertising, profiling, or cross-app tracking.</p>
 <h2 id="storage-and-security">Storage and security</h2>
 <ul>
 <li>Profiles and connection settings are stored <strong>on your device</strong>.</li>
 <li>The broker <strong>password is held in the Keychain</strong>.</li>
 <li>Connections to the broker can use <strong>TLS</strong> (<code>mqtts</code>) so data in transit is
   encrypted.</li>
+<li>The <strong>event log</strong> stays on the device. It contains no password, but it can name
+  a broker, its address and topics, and profile IDs.</li>
 </ul>
 <h2 id="your-choices">Your choices</h2>
 <ul>
@@ -1446,25 +1471,38 @@ profiling, or cross-app tracking.</p>
 <li><strong>Profiles:</strong> you author, publish and retire them; retiring a profile clears
   its retained message on your broker.</li>
 </ul>
-<h2 id="diagnostic-reports-you-send-us">Diagnostic reports you send us</h2>
+<h2 id="support-report">Support report</h2>
 <p>There is exactly one exception to everything above, and it is your decision
-every time: under <strong>Settings → Event log</strong> you can <strong>send</strong> us a report if you
-would like help. It never happens by itself.</p>
-<ul>
-<li>You see the <strong>whole</strong> report before it leaves the device — nothing is added
-  after that screen.</li>
-<li>You decide <strong>each single time</strong>.</li>
-<li>You send it from <strong>your own mail app</strong>. The app sends nothing in the
-  background; there is no server of ours it could send anything to.</li>
-<li>It contains: device and system version, app and core version, your plan
-  (free/pro) and log lines. <strong>Never</strong> photos, location fixes, passwords, tokens
-  or broker credentials — matching patterns are replaced before sending.</li>
-<li>A <strong>comment</strong> and a <strong>reply address</strong> are optional. We use the address solely
-  to answer that one report.</li>
-</ul>
-<p>If you would rather keep the report or hand it to your own IT: "Share …" on the
-same screen gives you the same information as a text file, without us seeing
-any of it.</p>
+every time:</p>
+<p>When you choose “Report error” or “Send to Hecate” in the app, the app creates a
+report about the problem. It contains the app and its version, device type and
+system version, language, region and time zone, your plan, the events of the
+last hour and, if you use a floating licence of your company, a random support
+ID of the licence pool. It also contains your answers to two optional questions
+and, if you would like an answer, your reply address. Passwords, credentials,
+broker addresses, topics, asset and device identifiers, profile names, photos,
+locations and captured values are either not included or redacted first. Licence
+files are never included.</p>
+<p>You see the whole report before it leaves your device, and you send it yourself
+from your own mail app to support@hecateapps.com. The app sends nothing by
+itself. There is no telemetry and no usage data.</p>
+<p>The e-mail reaches Hecate's mailbox and is taken into our ticket system (Odoo),
+which a hosting provider operates for us. A ticket is created there with the
+details from the report so that we can handle your request. A report that cannot
+be processed (damaged, too large, contradictory) is held for 30 days at most and
+then deleted. We delete the report on the ticket 24 months after your request is
+closed.</p>
+<p>Even a redacted report is not anonymous: your e-mail address, your reply address
+and the support ID are personal data or can be linked to a person. The support
+ID is neither a key nor a password. It grants no licence, no access and no
+information; we only use it to assign your request provisionally to your
+company's licence pool, and a person confirms that. The e-mail is encrypted in
+transit, but not end-to-end.</p>
+<p>The legal basis is Art. 6(1)(b) GDPR where you ask as a customer with a
+contract, otherwise Art. 6(1)(f) GDPR (our legitimate interest in answering your
+request). Your rights to access, rectification and erasure are unchanged; write
+to info@hecateapps.com.</p>
+<p>What the report looks like, step by step: <a href="https://hecateapps.tertius.agenterp.com/hecate/support/report/">How the report from the app works</a>.</p>
 <h2 id="android">Android</h2>
 <p>Hecate Admin for Android is available from <strong>Google Play</strong>. Everything above
 applies there too, with these differences:</p>
@@ -1473,11 +1511,16 @@ applies there too, with these differences:</p>
   profile QR code or a sample code. Frames are decoded on the device and never
   stored or sent. You pick an image from your gallery through the system photo
   picker, which needs no permission.</li>
+<li><strong>Google ML Kit:</strong> reads the codes on the device and sends neither images nor
+  the contents of codes to Google. <a href="https://developers.google.com/ml-kit/android-data-disclosure">According to Google</a>,
+  it does send technical usage and diagnostic data to Google: device and app
+  details, an identifier of this installation, performance figures and error
+  codes.</li>
 <li><strong>No location:</strong> the app does not ask for your location.</li>
 <li><strong>Broker password:</strong> encrypted with a non-exportable key in the <strong>Android
   Keystore</strong>, never in cleartext. Android's automatic backup (Google Drive,
   device transfer) is switched off for the app.</li>
-<li><strong>Network destinations:</strong> your broker, Google Play for the subscription and,
+<li><strong>Network destinations:</strong> your broker, Google (Play for the subscription, ML Kit as above) and,
   if your company runs one, its licence server. Admin has no map.</li>
 </ul>
 <h3 id="subscription-through-google-play">Subscription through Google Play</h3>
@@ -1515,43 +1558,90 @@ Bluetooth, no access to your photos. A scanner presents itself to the operating
 system as a keyboard or as a serial port; the application reads only what it
 sends.</p>
 <h3 id="where-data-goes_1">Where data goes</h3>
-<p>Captures and profiles go only to the MQTT broker you enter — encrypted with
-TLS, unless you switch TLS off yourself for a broker without encryption. There
-is no Hecate backend and no third-party analytics, advertising or tracking
-service. The licence is checked without a network. What happens to the data
-after it reaches your broker is up to its operator, not Hecate. An event log reaches Hecate only
-when you send it yourself from your e-mail program, after seeing it in full
-(see "Terms and privacy").</p>
+<p>Captures and profiles go only to the MQTT broker you enter — encrypted with TLS,
+unless you switch TLS off yourself for a broker without encryption. Each time it
+connects, the application leaves a status message there: online or offline, the
+application, its versions, the operating system and a random identifier. The
+broker keeps this message. "Test connection" sends it a small test message
+without your data, which it does not keep. There is no Hecate backend and no
+third-party analytics, advertising or tracking service. A licence file is
+checked without a network. If your company runs a licence server, the
+application asks it for a seat over a TLS-encrypted connection and tells it only
+the application, a random identifier of this installation and the access key
+from the setup — no captures, no profiles, no user or computer name. Your
+company runs the licence server, not Hecate. What happens to the data after it
+reaches your broker is up to its operator, not Hecate. A support report reaches
+Hecate only when you send it yourself from your e-mail program to
+support@hecateapps.com, after seeing it in full. With us it is stored as a
+ticket in our ticket system (see “Support report” and “Retention &amp; deletion”).</p>
+<h3 id="support-report_1">Support report</h3>
+<p>When you choose “Report error” or “Send to Hecate” in the app, the app creates a
+report about the problem. It contains the app and its version, device type and
+system version, language, region and time zone, your plan, the events of the
+last hour and, if you use a floating licence of your company, a random support
+ID of the licence pool. It also contains your answers to two optional questions
+and, if you would like an answer, your reply address. Passwords, credentials,
+broker addresses, topics, asset and device identifiers, profile names, photos,
+locations and captured values are either not included or redacted first. Licence
+files are never included.</p>
+<p>You see the whole report before it leaves your device, and you send it yourself
+from your own mail app to support@hecateapps.com. The app sends nothing by
+itself. There is no telemetry and no usage data.</p>
+<p>The e-mail reaches Hecate's mailbox and is taken into our ticket system (Odoo),
+which a hosting provider operates for us. A ticket is created there with the
+details from the report so that we can handle your request. A report that cannot
+be processed (damaged, too large, contradictory) is held for 30 days at most and
+then deleted. We delete the report on the ticket 24 months after your request is
+closed.</p>
+<p>Even a redacted report is not anonymous: your e-mail address, your reply address
+and the support ID are personal data or can be linked to a person. The support
+ID is neither a key nor a password. It grants no licence, no access and no
+information; we only use it to assign your request provisionally to your
+company's licence pool, and a person confirms that. The e-mail is encrypted in
+transit, but not end-to-end.</p>
+<p>The legal basis is Art. 6(1)(b) GDPR where you ask as a customer with a
+contract, otherwise Art. 6(1)(f) GDPR (our legitimate interest in answering your
+request). Your rights to access, rectification and erasure are unchanged; write
+to info@hecateapps.com.</p>
 <h3 id="storage-security">Storage &amp; security</h3>
-<p>Settings, profiles, your captures, the licence and the event log are files in
-your user folder on this computer. The broker password lives in the operating
-system's keyring — the macOS Keychain, the Windows Credential Manager or the
-Secret Service on Linux —, never in plain text in a file and never in the log.
-The event log stays on the computer until you save it and pass it on yourself;
+<p>Settings, profiles, your captures, the licence or the last seat received, and
+the event log are files in your user folder on this computer. The broker
+password and the access to the licence server live in the operating system's
+keyring — the macOS Keychain, the Windows Credential Manager or the Secret
+Service on Linux —, never in plain text in a file and never in the log. The
+event log stays on the computer until you save it and pass it on yourself;
 passwords and credentials are replaced when you do.</p>
 <h3 id="retention-deletion">Retention &amp; deletion</h3>
 <p>You control retention on the computer: delete a capture or a profile and it is
 removed from local storage; deleting a capture also cancels its pending sends.
 The event log keeps at most two files of about one megabyte each and overwrites
 the older one. What has already reached your broker is kept there according to
-its configuration; Hecate cannot delete it there for you.</p>
+its configuration; Hecate cannot delete it there for you. A support report you
+have sent us is kept as a ticket until 24 months after your request is closed; a
+report that cannot be processed is held in quarantine for 30 days at most.
+Nothing is deleted on your device by this; only you can delete it from your sent
+folder.</p>
 <h3 id="third-parties">Third parties</h3>
 <p>The applications are built from open-source Rust libraries, among them rumqttc
 for the connection to the broker; the full list with their licences is under
 "About". No analytics, advertising or tracking libraries are included. The only
-network destination is the broker you enter.</p>
+network destinations are the broker you enter and — if your company runs one —
+its licence server.</p>
 <h3 id="your-rights">Your rights</h3>
 <p>Because your data lives on your computer and on your broker, you can exercise
 most privacy rights directly — view and edit entries in the application, delete
 them from the computer, and manage retention on your broker (access,
 rectification, erasure). For anything else, contact the controller named below.
-Depending on where you live, you also have the right to lodge a complaint with
-a data-protection authority.</p>
+Depending on where you live, you also have the right to lodge a complaint with a
+data-protection authority. For a support report you have sent us, you can ask us
+for access, rectification and erasure (info@hecateapps.com). Because the sender
+address of an e-mail does not prove who wrote it, we first check that the
+request comes from you.</p>
 <h3 id="controller-contact">Controller &amp; contact</h3>
 <p>Hecate is developed by MMM Software &amp; Consulting. When you run Hecate against
 your own broker, you (or your organisation) act as the controller for the data
-you capture. Questions about this policy: by e-mail to info@hecateapps.com.
-Last updated: September 2026.</p>
+you capture. Questions about this policy: by e-mail to info@hecateapps.com. Last
+updated: December 2026.</p>
 <!-- desktop-privacy:end -->
 
 <h2 id="children">Children</h2>
@@ -1565,6 +1655,9 @@ be updated together.</p>
 
 
 
+
+  
+  
 
 
 

@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hecate — universal, profile-driven geo-referencing of physical objects">
+        <meta name="description" content="Política de privacidad de Hecate Viewer TV: un panel en vivo para Apple TV sin cámara, acceso a fotos, ubicación, cuentas ni SDK de rastreo.">
       
       
         <meta name="author" content="Matthias Morath">
@@ -904,9 +904,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#las-dos-cosas-con-las-que-habla" class="md-nav__link">
+  <a href="#las-tres-cosas-con-las-que-habla" class="md-nav__link">
     <span class="md-ellipsis">
-      Las dos cosas con las que habla
+      Las tres cosas con las que habla
     </span>
   </a>
   
@@ -1085,9 +1085,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#las-dos-cosas-con-las-que-habla" class="md-nav__link">
+  <a href="#las-tres-cosas-con-las-que-habla" class="md-nav__link">
     <span class="md-ellipsis">
-      Las dos cosas con las que habla
+      Las tres cosas con las que habla
     </span>
   </a>
   
@@ -1164,7 +1164,7 @@
 
 
 <h1 id="politica-de-privacidad-hecate-viewer-tv">Política de privacidad — Hecate Viewer TV</h1>
-<p><strong>Fecha de entrada en vigor:</strong> 24/08/2026
+<p><strong>Fecha de entrada en vigor:</strong> 29/12/2026
 <strong>Desarrollador:</strong> Matthias Morath</p>
 <p>Hecate Viewer TV es una <strong>pantalla</strong>. Funciona en un Apple TV, se conecta al
 broker MQTT que usted configure y <strong>muestra</strong> en un muro en vivo los activos
@@ -1183,18 +1183,22 @@ publicados en él. Es un suscriptor, no un sensor.</p>
 </ul>
 <p>No existe <strong>ningún backend gestionado por el desarrollador</strong>. El desarrollador no
 recibe ninguno de sus datos.</p>
-<h2 id="las-dos-cosas-con-las-que-habla">Las dos cosas con las que habla</h2>
-<p>Esta es toda la actividad de red de la app:</p>
+<h2 id="las-tres-cosas-con-las-que-habla">Las tres cosas con las que habla</h2>
+<p>La app usa la red para tres cosas:</p>
 <ol>
-<li><strong>Su red local, una vez, para configurarse.</strong> Escribir con el mando es
+<li><strong>Su red local, para configurarse.</strong> Escribir con el mando es
    penoso, así que el televisor nunca escribe. En su lugar muestra un código QR y
    espera en su red local a que <strong>Hecate Viewer en su iPhone o iPad</strong> le entregue
    la configuración del broker. tvOS le pide permiso de acceso a la red local la
    primera vez; la entrega va cifrada, viaja solo entre sus dos dispositivos y no
-   llega a ningún servidor nuestro. La configuración —incluidas las credenciales
-   del broker— pasa directamente al llavero del dispositivo.</li>
+   llega a ningún servidor nuestro. La configuración se guarda en el Apple TV, y
+   la contraseña del broker, en el llavero del dispositivo.</li>
 <li><strong>Su broker MQTT, para suscribirse.</strong> Después de eso, la app <strong>lee</strong> del
-   broker al que usted la apuntó, y de nada más.</li>
+   broker al que usted la apuntó.</li>
+<li><strong>Apple, para el mapa.</strong> En cuanto el muro muestra activos, el mapa carga sus
+   teselas desde Apple. Cada petición comunica a Apple la parte del mapa en
+   pantalla, y con ello aproximadamente dónde están los activos, y, como toda
+   petición en internet, su dirección IP.</li>
 </ol>
 <h2 id="que-muestra">Qué muestra</h2>
 <p>La app <strong>se suscribe</strong> a su broker y muestra los datos de activos que recibe: los
@@ -1203,23 +1207,26 @@ broker ya tenga. Esos datos se crean en otro lugar (en la app de captura) y se
 rigen por completo por <strong>su</strong> broker y sus permisos. Los activos recibidos se
 mantienen <strong>solo en memoria</strong>; al cerrar la app se descartan.</p>
 <h2 id="adonde-van-los-datos">Adónde van los datos</h2>
-<p>A ningún sitio nuevo. La app solo <strong>lee</strong> de su broker. Nunca publica, nunca
-escribe y nunca transmite datos al desarrollador ni a terceros.</p>
+<p>La app solo <strong>lee</strong> de su broker. Nunca publica, nunca escribe y nunca transmite
+datos al desarrollador. Lo que Apple recibe al cargar el mapa se describe más
+arriba.</p>
 <h2 id="almacenamiento-y-seguridad">Almacenamiento y seguridad</h2>
 <ul>
-<li>La app guarda únicamente los <strong>ajustes de conexión al broker</strong> con los que fue
-  emparejada, para poder reconectarse tras un corte de luz sin volver a
-  emparejarse, más una caché de los <strong>documentos de perfil</strong> del broker
-  (descripciones de flujo de trabajo y sus colores, que no contienen datos
-  personales).</li>
+<li>La app guarda los <strong>ajustes de conexión al broker</strong> con los que fue emparejada,
+  para poder reconectarse tras un corte de luz sin volver a emparejarse, más una
+  caché de los <strong>documentos de perfil</strong> del broker (descripciones de flujo de
+  trabajo y sus colores; su contenido lo decide quien los publica). tvOS puede
+  vaciar esta caché, y se elimina junto con el broker.</li>
 <li>La contraseña del broker se guarda en el <strong>llavero del dispositivo</strong>, nunca en
-  texto plano y nunca en los registros. Los registros de diagnóstico permanecen en
-  el dispositivo y anotan solo la <em>longitud</em> de los valores sensibles, nunca su
-  contenido.</li>
+  texto plano y nunca en los registros. El registro de eventos permanece en el
+  dispositivo. No contiene contraseñas ni valores de campos de activos, pero puede
+  citar el nombre, la dirección y los topics de un broker, el teléfono que envió
+  la configuración e identificadores de activos.</li>
 <li>Las conexiones al broker pueden usar <strong>TLS</strong> (<code>mqtts</code>), de modo que los datos en
   tránsito van cifrados.</li>
-<li>El único otro estado almacenado es una preferencia de visualización —a qué
-  perfil o zona está limitado el muro— en los ajustes propios de la app.</li>
+<li>La app guarda también cómo está configurado el muro: a qué perfil o zona está
+  limitado, en el llavero del dispositivo; el nombre del muro, la duración y el
+  interruptor de demostración, en los ajustes propios de la app.</li>
 </ul>
 <h2 id="sus-opciones">Sus opciones</h2>
 <ul>
@@ -1243,6 +1250,9 @@ escribe y nunca transmite datos al desarrollador ni a terceros.</p>
 
 
 
+
+  
+  
 
 
 

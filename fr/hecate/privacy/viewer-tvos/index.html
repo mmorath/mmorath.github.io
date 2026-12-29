@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hecate — universal, profile-driven geo-referencing of physical objects">
+        <meta name="description" content="Politique de confidentialité de Hecate Viewer TV : un mur d'affichage en direct pour Apple TV sans caméra, photos, localisation ni compte utilisateur.">
       
       
         <meta name="author" content="Matthias Morath">
@@ -904,9 +904,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#les-deux-choses-avec-lesquelles-elle-communique" class="md-nav__link">
+  <a href="#les-trois-choses-avec-lesquelles-elle-communique" class="md-nav__link">
     <span class="md-ellipsis">
-      Les deux choses avec lesquelles elle communique
+      Les trois choses avec lesquelles elle communique
     </span>
   </a>
   
@@ -1085,9 +1085,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#les-deux-choses-avec-lesquelles-elle-communique" class="md-nav__link">
+  <a href="#les-trois-choses-avec-lesquelles-elle-communique" class="md-nav__link">
     <span class="md-ellipsis">
-      Les deux choses avec lesquelles elle communique
+      Les trois choses avec lesquelles elle communique
     </span>
   </a>
   
@@ -1164,7 +1164,7 @@
 
 
 <h1 id="politique-de-confidentialite-hecate-viewer-tv">Politique de confidentialité — Hecate Viewer TV</h1>
-<p><strong>Date d'entrée en vigueur :</strong> 24/08/2026
+<p><strong>Date d'entrée en vigueur :</strong> 29/12/2026
 <strong>Développeur :</strong> Matthias Morath</p>
 <p>Hecate Viewer TV est un <strong>affichage</strong>. L'app fonctionne sur un Apple TV, se
 connecte à un broker MQTT que vous configurez et <strong>affiche</strong> sur un mur en direct
@@ -1183,19 +1183,23 @@ les actifs qui y sont publiés. C'est un abonné, pas un capteur.</p>
 </ul>
 <p>Il n'existe <strong>aucun backend exploité par le développeur</strong>. Le développeur ne
 reçoit aucune de vos données.</p>
-<h2 id="les-deux-choses-avec-lesquelles-elle-communique">Les deux choses avec lesquelles elle communique</h2>
-<p>Voici la totalité de l'activité réseau de l'app :</p>
+<h2 id="les-trois-choses-avec-lesquelles-elle-communique">Les trois choses avec lesquelles elle communique</h2>
+<p>L'app utilise le réseau pour trois choses :</p>
 <ol>
-<li><strong>Votre réseau local, une fois, pour la configuration.</strong> Saisir du texte avec
+<li><strong>Votre réseau local, pour la configuration.</strong> Saisir du texte avec
    une télécommande est pénible : le téléviseur ne saisit donc jamais rien. Il
    affiche un code QR et attend sur votre réseau local que <strong>Hecate Viewer sur
    votre iPhone ou iPad</strong> lui transmette la configuration du broker. tvOS vous
    demande l'autorisation d'accès au réseau local la première fois ; le transfert
    est chiffré, circule uniquement entre vos deux appareils et n'atteint aucun de
-   nos serveurs. La configuration — identifiants du broker inclus — va
-   directement dans le trousseau de l'appareil.</li>
+   nos serveurs. La configuration est enregistrée sur l'Apple TV, le mot de
+   passe du broker dans le trousseau de l'appareil.</li>
 <li><strong>Votre broker MQTT, pour s'abonner.</strong> Ensuite l'app <strong>lit</strong> depuis le broker
-   que vous lui avez indiqué, et rien d'autre.</li>
+   que vous lui avez indiqué.</li>
+<li><strong>Apple, pour la carte.</strong> Dès que le mur affiche des actifs, la carte charge
+   ses tuiles auprès d'Apple. Chaque demande indique à Apple la partie de la
+   carte affichée, donc à peu près où se trouvent les actifs, et, comme toute
+   requête sur Internet, votre adresse IP.</li>
 </ol>
 <h2 id="ce-quelle-affiche">Ce qu'elle affiche</h2>
 <p>L'app <strong>s'abonne</strong> à votre broker et affiche les données d'actifs qu'elle reçoit
@@ -1204,23 +1208,27 @@ que le broker détient déjà. Ces données sont créées ailleurs (par l'app de
 capture) et régies entièrement par <strong>votre</strong> broker et ses autorisations. Les
 actifs reçus sont conservés <strong>en mémoire uniquement</strong> ; quitter l'app les efface.</p>
 <h2 id="ou-vont-les-donnees">Où vont les données</h2>
-<p>Nulle part de nouveau. L'app se contente de <strong>lire</strong> depuis votre broker. Elle ne
-publie jamais, n'écrit jamais et ne transmet aucune donnée au développeur ni à un
-tiers.</p>
+<p>L'app se contente de <strong>lire</strong> depuis votre broker. Elle ne publie jamais, n'écrit
+jamais et ne transmet aucune donnée au développeur. Ce qu'Apple apprend au
+chargement de la carte est décrit plus haut.</p>
 <h2 id="stockage-et-securite">Stockage et sécurité</h2>
 <ul>
-<li>L'app ne conserve que les <strong>paramètres de connexion au broker</strong> avec lesquels
-  elle a été jumelée, afin de se reconnecter après une coupure de courant sans
-  être jumelée à nouveau, plus un cache des <strong>documents de profil</strong> du broker
-  (descriptions de workflow et leurs couleurs, sans donnée personnelle).</li>
+<li>L'app conserve les <strong>paramètres de connexion au broker</strong> avec lesquels elle a
+  été jumelée, afin de se reconnecter après une coupure de courant sans être
+  jumelée à nouveau, plus un cache des <strong>documents de profil</strong> du broker
+  (descriptions de workflow et leurs couleurs ; leur contenu est décidé par la
+  personne qui les publie). tvOS peut vider ce cache, et il est supprimé en même
+  temps que le broker.</li>
 <li>Le mot de passe du broker est conservé dans le <strong>trousseau de l'appareil</strong>,
-  jamais en clair et jamais dans les journaux. Les journaux de diagnostic restent
-  sur l'appareil et ne notent que la <em>longueur</em> des valeurs sensibles, jamais leur
-  contenu.</li>
+  jamais en clair et jamais dans les journaux. Le journal des événements reste sur
+  l'appareil. Il ne contient ni mot de passe ni valeur de champ d'un actif, mais
+  il peut citer le nom, l'adresse et les topics d'un broker, le téléphone qui a
+  envoyé la configuration et des identifiants d'actifs.</li>
 <li>Les connexions au broker peuvent utiliser <strong>TLS</strong> (<code>mqtts</code>), de sorte que les
   données en transit sont chiffrées.</li>
-<li>Le seul autre état stocké est une préférence d'affichage — le profil ou la zone
-  auquel le mur est restreint — dans les réglages propres à l'app.</li>
+<li>L'app enregistre aussi la configuration du mur : le profil ou la zone auquel il
+  est restreint, dans le trousseau de l'appareil ; le nom du mur, la durée
+  d'affichage et l'interrupteur démo, dans les réglages propres à l'app.</li>
 </ul>
 <h2 id="vos-choix">Vos choix</h2>
 <ul>
@@ -1245,6 +1253,9 @@ enfants.</p>
 
 
 
+
+  
+  
 
 
 

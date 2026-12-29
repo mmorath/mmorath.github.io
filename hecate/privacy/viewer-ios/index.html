@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hecate — universal, profile-driven geo-referencing of physical objects">
+        <meta name="description" content="Privacy policy of Hecate Viewer for iPhone and iPad: camera only for scanning, location only with your permission, assets in memory only.">
       
       
         <meta name="author" content="Matthias Morath">
@@ -917,9 +917,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#diagnostic-reports-you-send-us" class="md-nav__link">
+  <a href="#support-report" class="md-nav__link">
     <span class="md-ellipsis">
-      Diagnostic reports you send us
+      Support report
     </span>
   </a>
   
@@ -1121,9 +1121,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#diagnostic-reports-you-send-us" class="md-nav__link">
+  <a href="#support-report" class="md-nav__link">
     <span class="md-ellipsis">
-      Diagnostic reports you send us
+      Support report
     </span>
   </a>
   
@@ -1164,7 +1164,7 @@
 
 
 <h1 id="privacy-policy-hecate-viewer-iphone">Privacy Policy — Hecate Viewer (iPhone)</h1>
-<p><strong>Effective date:</strong> 2026-07-05
+<p><strong>Effective date:</strong> 2026-12-29
 <strong>Developer:</strong> Matthias Morath</p>
 <p>Hecate Viewer is a <strong>read-only monitor</strong>. It connects to an MQTT broker you
 configure and <strong>displays</strong> the assets published to it. It is a subscriber, not
@@ -1174,34 +1174,47 @@ a sensor.</p>
 <ul>
 <li>runs <strong>no third-party analytics, advertising, or tracking</strong> of any kind;</li>
 <li>has <strong>no user accounts</strong> and asks for no personal information;</li>
-<li>uses the <strong>camera only</strong> when you choose to scan a broker-provisioning QR
-  code in Settings — no images are stored or transmitted;</li>
-<li>uses your <strong>location only</strong> to show the "you are here" dot on the live map,
-  <em>and only if you grant the permission</em> — it is never stored and never
-  transmitted. Decline or revoke it at any time; the map simply loses the
-  blue dot.</li>
+<li>uses the <strong>camera only</strong> when you choose to scan a broker-provisioning QR code
+  or the pairing code of an Apple TV in Settings — no images are stored or
+  transmitted;</li>
+<li>uses your <strong>location</strong> to show the "you are here" dot on the live map, <em>and
+  only if you grant the permission</em>. It is not stored and does not go to your
+  broker. Decline or revoke the permission at any time; the map simply loses
+  the blue dot.</li>
 </ul>
 <p>There is <strong>no hosted backend operated by the developer</strong>. The developer
 receives none of your data.</p>
 <h2 id="what-it-displays">What it displays</h2>
-<p>The app <strong>subscribes</strong> to the broker you point it at and shows the asset data
-it receives — the objects, their captured fields, and any location or profile
+<p>The app <strong>subscribes</strong> to the broker you point it at and shows the asset data it
+receives — the objects, their captured fields, and any location or profile
 information the broker already holds. That data is created elsewhere (by the
 capture app) and governed entirely by <strong>your</strong> broker and its permissions.
 Received assets are held <strong>in memory only</strong>; quitting the app discards them.
-You can also set a display time limit, after which shown assets fade from the
-screen on their own.</p>
+Before that, the app deletes an asset from memory once its display time has run
+out. The default is 24 hours after the last report; you can change the time or
+remove the limit.</p>
 <h2 id="where-data-goes">Where data goes</h2>
-<p>Nowhere new. The viewer only <strong>reads</strong> from your broker. It never publishes,
-never writes, and never transmits data to the developer or any third party.</p>
+<p>The viewer only <strong>reads</strong> from your broker. It never publishes, never writes,
+and never transmits data to the developer. There are two further connections:</p>
+<ul>
+<li><strong>Apple, for the map.</strong> The live map and the map of an asset load their tiles
+  from Apple. Each request tells Apple the part of the map on screen, and so
+  roughly where the assets are, and, like every request on the internet, your IP
+  address.</li>
+<li><strong>Your Apple TV, if you choose to.</strong> "Send to Apple TV" sends one broker
+  configuration, including its password, and your device's name once, encrypted,
+  over your local network straight to the Apple TV whose code you scanned and
+  confirmed; never through the internet.</li>
+</ul>
 <h2 id="storage-and-security">Storage and security</h2>
 <ul>
 <li>The app keeps only the <strong>broker connection settings</strong> you enter, so it can
   reconnect, plus a cache of the broker's <strong>profile documents</strong> (workflow
-  descriptions that carry no personal data).</li>
+  descriptions; what they say is decided by whoever publishes them).</li>
 <li>Any password is held in the <strong>iOS Keychain</strong>, never in plain text and never
-  written to logs. Diagnostic logs stay on the device and record only the
-  <em>length</em> of sensitive values, never their content.</li>
+  written to logs. The event log stays on the device. It contains no password
+  and no field values of assets, but it can name a broker, its address and
+  topics, and asset IDs.</li>
 <li>Connections to the broker can use <strong>TLS</strong> (<code>mqtts</code>) so data in transit is
   encrypted.</li>
 </ul>
@@ -1213,25 +1226,34 @@ never writes, and never transmits data to the developer or any third party.</p>
   the app's Settings. The asset data shown is governed by <em>your</em> broker's
   retention and access rules.</li>
 </ul>
-<h2 id="diagnostic-reports-you-send-us">Diagnostic reports you send us</h2>
+<h2 id="support-report">Support report</h2>
 <p>There is exactly one exception to everything above, and it is your decision
-every time: under <strong>Settings → Event log</strong> you can <strong>send</strong> us a report if you
-would like help. It never happens by itself.</p>
-<ul>
-<li>You see the <strong>whole</strong> report before it leaves the device — nothing is added
-  after that screen.</li>
-<li>You decide <strong>each single time</strong>.</li>
-<li>You send it from <strong>your own mail app</strong>. The app sends nothing in the
-  background; there is no server of ours it could send anything to.</li>
-<li>It contains: device and system version, app and core version, your plan
-  (free/pro) and log lines. <strong>Never</strong> photos, location fixes, passwords, tokens
-  or broker credentials — matching patterns are replaced before sending.</li>
-<li>A <strong>comment</strong> and a <strong>reply address</strong> are optional. We use the address solely
-  to answer that one report.</li>
-</ul>
-<p>If you would rather keep the report or hand it to your own IT: "Share …" on the
-same screen gives you the same information as a text file, without us seeing
-any of it.</p>
+every time:</p>
+<p>When you choose “Report error” or “Send to Hecate” in the app, the app creates a
+report about the problem. It contains the app and its version, device type and
+system version, language, region and time zone, your plan and the events of the
+last hour. It also contains your answers to two optional questions and, if you
+would like an answer, your reply address. Passwords, credentials, broker
+addresses, topics, asset and device identifiers, photos, locations and captured
+values are either not included or redacted first. Licence files are never
+included.</p>
+<p>You see the whole report before it leaves your device, and you send it yourself
+from your own mail app to support@hecateapps.com. The app sends nothing by
+itself. There is no telemetry and no usage data.</p>
+<p>The e-mail reaches Hecate's mailbox and is taken into our ticket system (Odoo),
+which a hosting provider operates for us. A ticket is created there with the
+details from the report so that we can handle your request. A report that cannot
+be processed (damaged, too large, contradictory) is held for 30 days at most and
+then deleted. We delete the report on the ticket 24 months after your request is
+closed.</p>
+<p>Even a redacted report is not anonymous: your e-mail address and your reply
+address are personal data or can be linked to a person. The e-mail is encrypted
+in transit, but not end-to-end.</p>
+<p>The legal basis is Art. 6(1)(b) GDPR where you ask as a customer with a
+contract, otherwise Art. 6(1)(f) GDPR (our legitimate interest in answering your
+request). Your rights to access, rectification and erasure are unchanged; write
+to info@hecateapps.com.</p>
+<p>What the report looks like, step by step: <a href="https://hecateapps.tertius.agenterp.com/hecate/support/report/">How the report from the app works</a>.</p>
 <h2 id="children">Children</h2>
 <p>Hecate is a professional/field utility and is not directed at children.</p>
 <h2 id="changes-to-this-policy">Changes to this policy</h2>
@@ -1242,6 +1264,9 @@ any of it.</p>
 
 
 
+
+  
+  
 
 
 

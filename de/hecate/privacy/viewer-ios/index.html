@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hecate — universal, profile-driven geo-referencing of physical objects">
+        <meta name="description" content="Datenschutzerklärung von Hecate Viewer für iPhone und iPad: Kamera nur zum Scannen, Standort nur mit Ihrer Erlaubnis, Assets nur im Arbeitsspeicher.">
       
       
         <meta name="author" content="Matthias Morath">
@@ -917,9 +917,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#diagnoseberichte-die-sie-uns-schicken" class="md-nav__link">
+  <a href="#support-bericht" class="md-nav__link">
     <span class="md-ellipsis">
-      Diagnoseberichte, die Sie uns schicken
+      Support-Bericht
     </span>
   </a>
   
@@ -1121,9 +1121,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#diagnoseberichte-die-sie-uns-schicken" class="md-nav__link">
+  <a href="#support-bericht" class="md-nav__link">
     <span class="md-ellipsis">
-      Diagnoseberichte, die Sie uns schicken
+      Support-Bericht
     </span>
   </a>
   
@@ -1164,7 +1164,7 @@
 
 
 <h1 id="datenschutzerklarung-hecate-viewer-iphone">Datenschutzerklärung — Hecate Viewer (iPhone)</h1>
-<p><strong>Gültig ab:</strong> 05.07.2026
+<p><strong>Gültig ab:</strong> 29.12.2026
 <strong>Entwickler:</strong> Matthias Morath</p>
 <p>Hecate Viewer ist ein <strong>rein lesender Monitor</strong>. Er verbindet sich mit einem
 von Ihnen konfigurierten MQTT-Broker und <strong>zeigt</strong> die dort veröffentlichten
@@ -1175,12 +1175,12 @@ Assets an. Er ist ein Abonnent, kein Sensor.</p>
 <li>betreibt <strong>keine Analyse-, Werbe- oder Tracking-Dienste Dritter</strong>;</li>
 <li>hat <strong>keine Benutzerkonten</strong> und fragt keine persönlichen Daten ab;</li>
 <li>nutzt die <strong>Kamera nur</strong>, wenn Sie in den Einstellungen einen
-  Provisionierungs-QR-Code scannen — es werden keine Bilder gespeichert oder
-  übertragen;</li>
-<li>nutzt Ihren <strong>Standort nur</strong> für den „Sie sind hier"-Punkt auf der
-  Live-Karte, <em>und nur, wenn Sie die Berechtigung erteilen</em> — er wird weder
-  gespeichert noch übertragen. Sie können sie jederzeit verweigern oder
-  widerrufen; die Karte verliert dann lediglich den blauen Punkt.</li>
+  Provisionierungs-QR-Code oder den Kopplungscode eines Apple TV scannen — es
+  werden keine Bilder gespeichert oder übertragen;</li>
+<li>nutzt Ihren <strong>Standort</strong> für den „Sie sind hier"-Punkt auf der Live-Karte,
+  <em>und nur, wenn Sie die Berechtigung erteilen</em>. Er wird nicht gespeichert und
+  geht nicht an Ihren Broker. Sie können die Berechtigung jederzeit verweigern oder widerrufen; die
+  Karte verliert dann lediglich den blauen Punkt.</li>
 </ul>
 <p>Es gibt <strong>kein vom Entwickler betriebenes Backend</strong>. Der Entwickler erhält
 keine Ihrer Daten.</p>
@@ -1190,22 +1190,33 @@ empfangenen Asset-Daten — die Objekte, ihre erfassten Felder und die Standort-
 oder Profilinformationen, die der Broker bereits hält. Diese Daten entstehen
 anderswo (in der Erfassungs-App) und unterliegen vollständig <strong>Ihrem</strong> Broker
 und seinen Berechtigungen. Empfangene Assets werden <strong>nur im Arbeitsspeicher</strong>
-gehalten; beim Beenden der App sind sie weg. Zusätzlich können Sie eine
-Anzeigedauer festlegen, nach der angezeigte Assets von selbst vom Bildschirm
-verschwinden.</p>
+gehalten; beim Beenden der App sind sie weg. Schon vorher löscht die App ein
+Asset aus dem Arbeitsspeicher, wenn seine Anzeigedauer abgelaufen ist.
+Voreingestellt sind 24 Stunden nach der letzten Meldung; Sie können die Dauer
+ändern oder aufheben.</p>
 <h2 id="wohin-die-daten-gehen">Wohin die Daten gehen</h2>
-<p>Nirgendwohin Neues. Der Viewer <strong>liest</strong> nur von Ihrem Broker. Er
-veröffentlicht nie, schreibt nie und überträgt keine Daten an den Entwickler
-oder Dritte.</p>
+<p>Der Viewer <strong>liest</strong> nur von Ihrem Broker. Er veröffentlicht nie, schreibt nie
+und überträgt keine Daten an den Entwickler. Zwei weitere Verbindungen gibt es:</p>
+<ul>
+<li><strong>Apple, für die Karte.</strong> Die Live-Karte und die Karte eines Assets laden ihre
+  Kacheln von Apple. Jeder Abruf nennt Apple den gezeigten Kartenausschnitt und
+  damit ungefähr, wo die Assets sind, und wie jeder Abruf im Netz Ihre
+  IP-Adresse.</li>
+<li><strong>Ihr Apple TV, wenn Sie es wählen.</strong> „An Apple TV senden“ schickt eine
+  Broker-Konfiguration samt Passwort und den Namen Ihres Geräts einmal,
+  verschlüsselt, über Ihr lokales Netz direkt an das Apple TV, dessen Code Sie
+  gescannt und bestätigt haben; nie über das Internet.</li>
+</ul>
 <h2 id="speicherung-und-sicherheit">Speicherung und Sicherheit</h2>
 <ul>
 <li>Die App speichert nur die von Ihnen eingegebenen
   <strong>Broker-Verbindungseinstellungen</strong> (für die Wiederverbindung) sowie einen
-  Cache der <strong>Profil-Dokumente</strong> des Brokers (Workflow-Beschreibungen ohne
-  personenbezogene Daten).</li>
+  Cache der <strong>Profil-Dokumente</strong> des Brokers (Workflow-Beschreibungen; was darin
+  steht, bestimmt, wer sie veröffentlicht).</li>
 <li>Passwörter liegen im <strong>iOS-Schlüsselbund</strong> — nie im Klartext, nie in
-  Protokollen. Diagnoseprotokolle bleiben auf dem Gerät und erfassen von
-  sensiblen Werten nur deren <em>Länge</em>, nie den Inhalt.</li>
+  Protokollen. Das Ereignisprotokoll bleibt auf dem Gerät. Es enthält kein
+  Passwort und keine Feldwerte von Assets, kann aber Name, Adresse und Topics
+  eines Brokers und Asset-Kennungen nennen.</li>
 <li>Verbindungen zum Broker können <strong>TLS</strong> (<code>mqtts</code>) nutzen, sodass Daten
   während der Übertragung verschlüsselt sind.</li>
 </ul>
@@ -1217,27 +1228,34 @@ oder Dritte.</p>
   den App-Einstellungen entfernt werden. Die angezeigten Asset-Daten
   unterliegen den Aufbewahrungs- und Zugriffsregeln <em>Ihres</em> Brokers.</li>
 </ul>
-<h2 id="diagnoseberichte-die-sie-uns-schicken">Diagnoseberichte, die Sie uns schicken</h2>
-<p>Eine einzige Ausnahme zu allem oben, und sie liegt jedes Mal bei Ihnen: Unter
-<strong>Einstellungen → Ereignisprotokoll</strong> können Sie uns einen Bericht <strong>schicken</strong>,
-wenn Sie Hilfe möchten. Das passiert nie von selbst.</p>
-<ul>
-<li>Sie sehen den <strong>vollständigen</strong> Bericht, bevor er das Gerät verlässt — nichts
-  wird nach diesem Bildschirm noch hinzugefügt.</li>
-<li>Sie entscheiden bei <strong>jedem einzelnen Mal</strong> neu.</li>
-<li>Sie senden ihn aus <strong>Ihrem eigenen E-Mail-Programm</strong>. Die App schickt nichts
-  im Hintergrund; es gibt keinen Server von uns, an den sie etwas schicken
-  könnte.</li>
-<li>Darin stehen: Gerät und Systemversion, App- und Kernversion, Ihr Plan
-  (Free/Pro) und Protokollzeilen. <strong>Niemals</strong> Fotos, Standortangaben,
-  Passwörter, Tokens oder Broker-Zugangsdaten — entsprechende Muster werden vor
-  dem Verschicken ersetzt.</li>
-<li>Ein <strong>Kommentar</strong> und eine <strong>Rückmeldeadresse</strong> sind freiwillig. Die Adresse
-  benutzen wir ausschließlich, um auf diesen einen Bericht zu antworten.</li>
-</ul>
-<p>Wenn Sie den Bericht lieber für sich behalten oder an Ihre eigene IT geben:
-„Teilen …" auf demselben Bildschirm gibt Ihnen dieselben Angaben als Textdatei,
-ohne dass wir etwas davon sehen.</p>
+<h2 id="support-bericht">Support-Bericht</h2>
+<p>Eine einzige Ausnahme zu allem oben, und sie liegt jedes Mal bei Ihnen:</p>
+<p>Wenn Sie in der App „Fehler melden“ oder „An Hecate senden“ wählen, erstellt die
+App einen Bericht über den Fehler. Darin stehen App und Version, Gerätetyp und
+Systemversion, Sprache, Region und Zeitzone, Ihr Plan und die Ereignisse der
+letzten Stunde. Dazu kommen Ihre Antworten auf zwei freiwillige Fragen und, wenn
+Sie eine Antwort möchten, Ihre Rückmeldeadresse. Passwörter, Zugangsdaten,
+Broker-Adressen, Topics, Asset- und Gerätekennungen, Fotos, Standorte und
+erfasste Werte sind nicht enthalten oder werden vorher geschwärzt. Lizenzdateien
+sind nie enthalten.</p>
+<p>Sie sehen den ganzen Bericht, bevor er Ihr Gerät verlässt, und senden ihn selbst
+aus Ihrem E-Mail-Programm an support@hecateapps.com. Die App sendet nichts von
+allein. Es gibt keine Telemetrie und keine Nutzungsdaten.</p>
+<p>Die E-Mail erreicht das Postfach von Hecate und wird in unser Ticketsystem
+(Odoo) übernommen, das ein Hosting-Dienstleister für uns betreibt. Dort entsteht
+ein Ticket mit den Angaben aus dem Bericht, damit wir Ihre Anfrage bearbeiten
+können. Ein Bericht, der sich nicht verarbeiten lässt (beschädigt, zu groß,
+widersprüchlich), wird höchstens 30 Tage zurückgehalten und dann gelöscht. Den
+Bericht am Ticket löschen wir 24 Monate nach Abschluss Ihrer Anfrage.</p>
+<p>Auch ein geschwärzter Bericht ist nicht anonym: Ihre E-Mail-Adresse und Ihre
+Rückmeldeadresse sind personenbezogene Daten oder lassen sich auf Personen
+beziehen. Die E-Mail ist auf dem Transportweg verschlüsselt, aber nicht
+Ende-zu-Ende.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Sie als Kunde mit Vertrag
+anfragen, sonst lit. f DSGVO (unser berechtigtes Interesse, Ihre Anfrage zu
+beantworten). Ihre Rechte auf Auskunft, Berichtigung und Löschung bestehen
+unverändert; schreiben Sie an info@hecateapps.com.</p>
+<p>Wie der Bericht aussieht, Schritt für Schritt: <a href="https://hecateapps.tertius.agenterp.com/de/hecate/support/report/">So funktioniert der Bericht aus der App</a>.</p>
 <h2 id="kinder">Kinder</h2>
 <p>Hecate ist ein professionelles Werkzeug und richtet sich nicht an Kinder.</p>
 <h2 id="anderungen-dieser-erklarung">Änderungen dieser Erklärung</h2>
@@ -1248,6 +1266,9 @@ ohne dass wir etwas davon sehen.</p>
 
 
 
+
+  
+  
 
 
 
