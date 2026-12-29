@@ -20,6 +20,19 @@ Convention: for privacy-relevant edits, record **all three language variants** a
 
 ## [Unreleased]
 
+### Changed — Privacy policies for the current app versions (2026-12-29)
+
+Capture 2.1.0, Admin 2.2.0 and Viewer 2.1.0 are on the App Store, and the pages still described the versions before. All pages under
+`hecate/privacy/` (overview, Capture, Admin, Viewer for iPhone and iPad, iPad, Android, Apple TV, desktop) in en, de, fr and es now carry
+the wording the owner approved on 2026-12-28 and 2026-12-29, valid from 2026-12-29. It is the same text as on the new website.
+
+- **Support report** replaces the diagnostic reports: what it contains and that the user sends it.
+- **Android and the company licence server** have complete sections of their own; what Google ML Kit sends is named.
+- **Map and network destinations** are listed in full; there is no address search at Apple any more.
+- **`hecate/privacy/viewer/`** is now the Android Viewer only. Apple TV has its own page (`viewer-tvos/`); the links from the Apple TV
+  overview and the operator support page point there.
+- The page explaining the support report exists on the new website only, so the links go there.
+
 ### Changed — Google Play and Android in terms and privacy (2026-12-22)
 
 Hecate Capture, Admin and Viewer are about to be distributed on Google Play, and the pages only spoke of the App Store and Apple.

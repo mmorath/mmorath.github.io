@@ -1,6 +1,7 @@
 ---
 hide:
   - toc
+description: "Resumen de privacidad de las apps Hecate: cada app tiene su propia política y ninguna usa backend del desarrollador, analítica de terceros ni rastreo."
 ---
 
 # Privacidad
@@ -23,25 +24,35 @@ cada una trata los datos de forma distinta. Elija la aplicación que utiliza:
 
     ---
 
-    Un suscriptor puro con mapa en vivo. La ubicación, solo para el punto
-    «usted está aquí»; **nada se almacena, nada se transmite**.
+    Un suscriptor puro con mapa en vivo. La ubicación, solo para el punto «usted
+    está aquí»; los activos quedan **solo en memoria**. El mapa carga teselas
+    desde Apple.
 
     [:octicons-arrow-right-24: Privacidad del visor](viewer-ios/index.md)
+
+-   :material-android: __Hecate Viewer__ · Android
+
+    ---
+
+    Un suscriptor puro con mapa en vivo. Los activos quedan **solo en memoria**.
+    El mapa carga teselas de OpenFreeMap.
+
+    [:octicons-arrow-right-24: Privacidad del Viewer para Android](viewer/index.md)
 
 -   :material-television: __Visor para Apple TV__ · *previsto*
 
     ---
 
-    Un suscriptor puro. **No recopila nada** — sin cámara, sin ubicación, sin
-    cuentas.
+    Un suscriptor puro. Sin cámara, sin ubicación, sin cuentas. El mapa carga
+    teselas desde Apple.
 
-    [:octicons-arrow-right-24: Privacidad del visor](viewer/index.md)
+    [:octicons-arrow-right-24: Privacidad del visor](viewer-tvos/index.md)
 
 -   :material-monitor: __Hecate Viewer__ · Windows, macOS, Linux
 
     ---
 
-    Solo lee del broker, **no captura ni publica nada**. El mapa carga
+    Lee del broker, **no captura nada ni publica activos**. El mapa carga
     teselas de OpenFreeMap.
 
     [:octicons-arrow-right-24: Privacidad del Viewer de escritorio](viewer-desktop/index.md)
@@ -50,12 +61,15 @@ cada una trata los datos de forma distinta. Elija la aplicación que utiliza:
 
     ---
 
-    Redacta perfiles y guarda las credenciales del broker. **Sin telemetría.**
+    Redacta perfiles y guarda las credenciales del broker. **Sin telemetría
+    hacia nosotros.**
 
     [:octicons-arrow-right-24: Privacidad de Admin](admin/index.md)
 
 </div>
 
 En todas las aplicaciones de Hecate rige lo mismo: **ningún backend del
-desarrollador**, **ninguna analítica de terceros** y **ningún rastreo**. El
-único destino de red es el broker MQTT que *usted* configura y controla.
+desarrollador**, **ninguna analítica de terceros** y **ningún rastreo**. Sus
+datos van al broker MQTT que *usted* configura y controla. Las demás conexiones
+de una aplicación, por ejemplo para el mapa o para leer códigos en Android, se
+describen en su política.

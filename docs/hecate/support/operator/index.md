@@ -71,4 +71,4 @@ The viewer captures nothing and needs no setup of the data itself.
 
 See also the privacy policies for the
 [capture app](../../privacy/capture/index.md) and the
-[Apple TV viewer](../../privacy/viewer/index.md).
+[Apple TV viewer](../../privacy/viewer-tvos/index.md).

@@ -49,6 +49,6 @@ los publica la aplicación de captura.
 
 ---
 
-[:octicons-arrow-right-24: Privacidad](../privacy/viewer/index.md) ·
+[:octicons-arrow-right-24: Privacidad](../privacy/viewer-tvos/index.md) ·
 [:octicons-arrow-right-24: Soporte](../support/operator/index.md) ·
 [:octicons-arrow-right-24: La aplicación de captura](../capture/index.md)

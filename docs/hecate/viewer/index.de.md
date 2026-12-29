@@ -49,6 +49,6 @@ Profile, veröffentlicht von der Erfassungs-App.
 
 ---
 
-[:octicons-arrow-right-24: Datenschutz](../privacy/viewer/index.md) ·
+[:octicons-arrow-right-24: Datenschutz](../privacy/viewer-tvos/index.md) ·
 [:octicons-arrow-right-24: Support](../support/operator/index.md) ·
 [:octicons-arrow-right-24: Die Erfassungs-App](../capture/index.md)

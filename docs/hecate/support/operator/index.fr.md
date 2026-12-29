@@ -74,4 +74,4 @@ ne demande aucune configuration des données elles-mêmes.
 
 Voir aussi les politiques de confidentialité de
 [Hecate Capture](../../privacy/capture/index.md) et du
-[viewer Apple TV](../../privacy/viewer/index.md).
+[viewer Apple TV](../../privacy/viewer-tvos/index.md).

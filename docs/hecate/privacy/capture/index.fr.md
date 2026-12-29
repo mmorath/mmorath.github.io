@@ -1,12 +1,17 @@
+---
+description: "Politique de confidentialité de Hecate Capture : quelles données d'objets, position GPS et identité d'appareil l'app traite, et pourquoi sans backend."
+---
+
 # Politique de confidentialité — Hecate Capture
 
-**Date d'entrée en vigueur :** 11/06/2026
+**Date d'entrée en vigueur :** 29/12/2026
 **Développeur :** Matthias Morath
 
-Hecate est un outil de terrain pour le géoréférencement d'objets physiques. Il ne
-collecte que ce qui est nécessaire pour identifier et localiser les assets que
-vous enregistrez. Il n'existe **aucun backend exploité par le développeur** et
-**aucun service d'analytique ou de suivi tiers**, d'aucune sorte.
+Hecate est un outil de terrain pour le géoréférencement d'objets physiques. Il
+ne collecte que ce qui est nécessaire pour identifier et localiser les assets
+que vous enregistrez. Il n'existe **aucun backend exploité par le développeur**
+et **aucun service d'analytique ou de suivi tiers**, d'aucune sorte. Ce que
+Google ML Kit envoie dans l'app Android est décrit sous [Android](#android).
 
 ## Ce que nous collectons
 
@@ -30,9 +35,22 @@ Pour un profil typique, l'application traite :
 
 Les données des assets sont publiées **uniquement vers le broker MQTT que vous
 configurez**. Vous choisissez et contrôlez ce broker. Le développeur n'exploite
-aucun serveur, ne reçoit aucune de vos données et ne voit ni les profils que vous
-utilisez ni les assets que vous saisissez à partir d'eux. Il n'y a aucune
+aucun serveur, ne reçoit aucune de vos données et ne voit ni les profils que
+vous utilisez ni les assets que vous saisissez à partir d'eux. Il n'y a aucune
 publicité, aucun profilage, ni aucun suivi inter-applications ou inter-sites.
+« Tester la connexion » envoie au broker un petit message de test sans vos
+données, qu'il ne conserve pas.
+
+### Ce que reçoit Apple (iPhone, iPad, Mac)
+
+- **Pour la carte.** Lorsque le détail d'un asset affiche une position, la carte
+  charge ses tuiles auprès d'Apple. Chaque demande indique à Apple la partie de
+  la carte affichée, donc à peu près où se trouve l'asset, et, comme toute
+  requête sur Internet, votre adresse IP.
+- **Une adresse recherchée.** Si vous définissez sur un Mac la position du poste
+  de scan par la recherche d'adresse, le texte recherché est envoyé à Apple.
+- **Pour l'achat.** L'abonnement passe par l'App Store. Apple traite le paiement
+  et la preuve d'achat ; nous ne voyons aucune donnée de paiement.
 
 ## Stockage et sécurité
 
@@ -42,12 +60,16 @@ publicité, aucun profilage, ni aucun suivi inter-applications ou inter-sites.
   clair et jamais écrit dans les journaux.
 - Les connexions au broker peuvent utiliser **TLS** (`mqtts`), afin que les
   données en transit soient chiffrées.
+- Le **journal d'événements** reste sur l'appareil. Il ne contient ni mot de passe
+  ni valeurs de champs d'assets, mais peut citer le nom, l'adresse et les topics
+  d'un broker ainsi que des identifiants d'assets.
 
 ## Partage de données
 
-Nous ne **vendons, ne louons ni ne partageons vos données** avec des tiers. La
-seule transmission est la publication vers **votre propre** broker MQTT, effectuée
-pour votre compte et à votre demande.
+Nous ne **vendons, ne louons ni ne partageons vos données** avec des tiers.
+L'app ne transmet les données des assets qu'à **votre propre** broker MQTT, pour
+votre compte et à votre demande. Ce que reçoivent Apple et, sur Android,
+OpenFreeMap et Google pendant l'utilisation de l'app est décrit sur cette page.
 
 ## Vos choix
 
@@ -61,29 +83,49 @@ pour votre compte et à votre demande.
   Les données déjà publiées vers votre broker relèvent de la politique de
   conservation de *votre* broker.
 
-## Rapports de diagnostic que vous nous envoyez
+## Rapport d'assistance
 
 Il y a exactement une exception à tout ce qui précède, et la décision vous
-revient à chaque fois : dans **Réglages → Journal d'événements**, vous pouvez
-nous **envoyer** un rapport si vous souhaitez de l'aide. Cela n'arrive jamais
-tout seul.
+revient à chaque fois :
 
-- Vous voyez le rapport **complet** avant qu'il ne quitte l'appareil — rien
-  n'est ajouté après cet écran.
-- Vous décidez **à chaque fois**.
-- Vous l'envoyez depuis **votre propre application de messagerie**. L'app
-  n'envoie rien en arrière-plan ; il n'existe aucun serveur à nous auquel elle
-  pourrait envoyer quoi que ce soit.
-- Il contient : appareil et version du système, version de l'app et du noyau,
-  votre formule (free/pro) et des lignes de journal. **Jamais** de photos, de
-  positions, de mots de passe, de jetons ni d'identifiants du broker — les
-  motifs correspondants sont remplacés avant l'envoi.
-- Un **commentaire** et une **adresse de réponse** sont facultatifs. Nous
-  utilisons l'adresse uniquement pour répondre à ce rapport.
+Lorsque vous choisissez « Signaler l'erreur » ou « Envoyer à Hecate » dans
+l'application, celle-ci crée un rapport sur le problème. Il contient
+l'application et sa version, le type d'appareil et la version du système, la
+langue, la région et le fuseau horaire, votre plan, les événements de la
+dernière heure et, si vous utilisez une licence flottante de votre entreprise,
+un identifiant d'assistance aléatoire du pool de licences. S'y ajoutent vos
+réponses à deux questions facultatives et, si vous souhaitez une réponse, votre
+adresse de réponse. Les mots de passe, identifiants de connexion, adresses de
+broker, topics, identifiants d'actifs et d'appareils, noms de profils, photos,
+positions et valeurs saisies ne figurent pas dans le rapport ou sont masqués au
+préalable. Les fichiers de licence n'en font jamais partie.
 
-Si vous préférez garder le rapport ou le donner à votre propre service
-informatique : « Partager … » sur le même écran vous le remet sous forme de
-fichier texte, sans que nous en voyions quoi que ce soit.
+Vous voyez le rapport complet avant qu'il ne quitte votre appareil, et vous
+l'envoyez vous-même depuis votre messagerie à support@hecateapps.com.
+L'application n'envoie rien d'elle-même. Il n'y a ni télémétrie ni données
+d'utilisation.
+
+Le courriel arrive dans la boîte de réception de Hecate et est repris dans notre
+système de tickets (Odoo), qu'un hébergeur exploite pour nous. Un ticket y est
+créé avec les informations du rapport afin que nous puissions traiter votre
+demande. Un rapport qui ne peut pas être traité (endommagé, trop volumineux,
+contradictoire) est conservé 30 jours au plus, puis supprimé. Nous supprimons le
+rapport du ticket 24 mois après la clôture de votre demande.
+
+Même un rapport masqué n'est pas anonyme : votre adresse électronique, votre
+adresse de réponse et l'identifiant d'assistance sont des données personnelles
+ou peuvent être rattachés à une personne. L'identifiant d'assistance n'est ni
+une clé ni un mot de passe. Il ne donne ni licence, ni accès, ni information ;
+nous l'utilisons seulement pour rattacher provisoirement votre demande au pool
+de licences de votre entreprise, et une personne le confirme. Le courriel est
+chiffré pendant le transport, mais pas de bout en bout.
+
+La base juridique est l'art. 6, par. 1, point b) du RGPD lorsque vous nous
+écrivez en tant que client sous contrat, sinon le point f) (notre intérêt
+légitime à répondre à votre demande). Vos droits d'accès, de rectification et
+d'effacement restent inchangés ; écrivez à info@hecateapps.com.
+
+À quoi ressemble le rapport, étape par étape : [Comment fonctionne le rapport de l'app](https://hecateapps.tertius.agenterp.com/fr/hecate/support/report/).
 
 ## Android
 
@@ -97,6 +139,14 @@ CT47. Tout ce qui précède s'y applique aussi, avec ces différences :
   elle, la saisie est enregistrée sans position.
 - **Caméra (facultatif) :** uniquement pour scanner des codes. Les images sont
   décodées sur l'appareil et ne sont jamais enregistrées ni envoyées.
+- **Google ML Kit :** lit les codes sur l'appareil et n'envoie à Google ni images
+  ni contenu de codes. [Selon Google](https://developers.google.com/ml-kit/android-data-disclosure),
+  il lui envoie toutefois des données techniques d'utilisation et de diagnostic :
+  des informations sur l'appareil et l'app, un identifiant de cette
+  installation, des mesures de performance et des codes d'erreur.
+- **Carte et position :** Apple ne reçoit rien de l'app Android. La carte vient
+  d'OpenFreeMap (ci-dessous) ; la position est déterminée par les services
+  Google Play de l'appareil.
 - **Mot de passe du broker :** chiffré avec une clé non exportable dans
   l'**Android Keystore**, jamais en clair. La sauvegarde automatique d'Android
   (Google Drive, transfert d'appareil) est désactivée pour l'app.
@@ -163,22 +213,89 @@ que ce qu'il lui envoie.
 
 Les saisies et les profils vont uniquement au broker MQTT que vous saisissez —
 chiffrés par TLS, sauf si vous désactivez vous-même TLS pour un broker sans
-chiffrement. Il n'y a pas de backend Hecate ni de service tiers d'analyse, de
-publicité ou de pistage. La licence est vérifiée sans réseau. Ce qu'il advient
-des données une fois sur votre broker relève de son exploitant, pas de Hecate. Un journal des événements
-n'atteint Hecate que si vous l'envoyez vous-même depuis votre messagerie, après
-l'avoir vu en entier (voir « Conditions et confidentialité »).
+chiffrement. À chaque connexion, l'application y dépose un message d'état : en
+ligne ou hors ligne, l'application, ses versions, le système d'exploitation et
+un identifiant aléatoire. Le broker conserve ce message. « Tester la connexion »
+lui envoie un petit message de test sans vos données, qu'il ne conserve pas. Il
+n'y a pas de backend Hecate ni de service tiers d'analyse, de publicité ou de
+pistage. Un fichier de licence est vérifié sans réseau. Si votre entreprise
+exploite un serveur de licences, l'application lui demande une place par une
+connexion chiffrée TLS et ne lui communique que l'application, un identifiant
+aléatoire de cette installation et la clé d'accès de la configuration — ni
+saisies, ni profils, ni nom d'utilisateur ou d'ordinateur. C'est votre
+entreprise qui exploite le serveur de licences, pas Hecate. Ce qu'il advient des
+données une fois sur votre broker relève de son exploitant, pas de Hecate. Un
+rapport d'assistance n'arrive chez Hecate que si vous l'envoyez vous-même depuis
+votre messagerie à support@hecateapps.com, après l'avoir vu en entier. Chez
+nous, il est enregistré comme ticket dans notre système de tickets (voir «
+Rapport d'assistance » et « Conservation et suppression »).
+
+### Rapport d'assistance
+
+Lorsque vous choisissez « Signaler l'erreur » ou « Envoyer à Hecate » dans
+l'application, celle-ci crée un rapport sur le problème. Il contient
+l'application et sa version, le type d'appareil et la version du système, la
+langue, la région et le fuseau horaire, votre plan, les événements de la
+dernière heure et, si vous utilisez une licence flottante de votre entreprise,
+un identifiant d'assistance aléatoire du pool de licences. S'y ajoutent vos
+réponses à deux questions facultatives et, si vous souhaitez une réponse, votre
+adresse de réponse. Les mots de passe, identifiants de connexion, adresses de
+broker, topics, identifiants d'actifs et d'appareils, noms de profils, photos,
+positions et valeurs saisies ne figurent pas dans le rapport ou sont masqués au
+préalable. Les fichiers de licence n'en font jamais partie.
+
+Vous voyez le rapport complet avant qu'il ne quitte votre appareil, et vous
+l'envoyez vous-même depuis votre messagerie à support@hecateapps.com.
+L'application n'envoie rien d'elle-même. Il n'y a ni télémétrie ni données
+d'utilisation.
+
+Le courriel arrive dans la boîte de réception de Hecate et est repris dans notre
+système de tickets (Odoo), qu'un hébergeur exploite pour nous. Un ticket y est
+créé avec les informations du rapport afin que nous puissions traiter votre
+demande. Un rapport qui ne peut pas être traité (endommagé, trop volumineux,
+contradictoire) est conservé 30 jours au plus, puis supprimé. Nous supprimons le
+rapport du ticket 24 mois après la clôture de votre demande.
+
+Même un rapport masqué n'est pas anonyme : votre adresse électronique, votre
+adresse de réponse et l'identifiant d'assistance sont des données personnelles
+ou peuvent être rattachés à une personne. L'identifiant d'assistance n'est ni
+une clé ni un mot de passe. Il ne donne ni licence, ni accès, ni information ;
+nous l'utilisons seulement pour rattacher provisoirement votre demande au pool
+de licences de votre entreprise, et une personne le confirme. Le courriel est
+chiffré pendant le transport, mais pas de bout en bout.
+
+La base juridique est l'art. 6, par. 1, point b) du RGPD lorsque vous nous
+écrivez en tant que client sous contrat, sinon le point f) (notre intérêt
+légitime à répondre à votre demande). Vos droits d'accès, de rectification et
+d'effacement restent inchangés ; écrivez à info@hecateapps.com.
+
+### La carte
+
+Le détail d'un actif affiche sa position sur des tuiles vectorielles
+d'OpenFreeMap, exploité par Hyperknot Software Kft. (Hongrie, UE) ; Cloudflare
+peut servir de CDN. Capture demande à OpenFreeMap la version actuelle de la
+carte et les tuiles, et seulement tant qu'un détail est ouvert ; la liste et la
+saisie ne demandent aucune tuile. Chaque demande de tuile indique au service de
+cartes la partie de la carte affichée, donc à peu près où se trouve l'actif, et,
+comme toute requête sur Internet, votre adresse IP. OpenFreeMap déclare ne
+conserver aucune adresse IP, sauf jusqu'à 30 jours lors d'incidents de sécurité.
+La demande ne porte aucun identifiant de cette installation, seulement le nom de
+l'application et sa version. Si l'actif n'a pas de position, aucune tuile n'est
+demandée. Les tuiles chargées se trouvent dans le dossier de cache du système
+d'exploitation, qui peut le vider à tout moment. « Ouvrir dans le navigateur »
+transmet la position de l'actif à openstreetmap.org, et seulement quand vous le
+choisissez.
 
 ### Stockage et sécurité
 
-Les réglages, les profils, vos saisies, la licence et le journal des événements
-sont des fichiers dans votre dossier utilisateur sur cet ordinateur. Le mot de
-passe du broker est conservé dans le trousseau du système d'exploitation — le
-trousseau macOS, le gestionnaire d'identification Windows ou le Secret Service
-sous Linux —, jamais en clair dans un fichier et jamais dans le journal. Le
-journal des événements reste sur l'ordinateur jusqu'à ce que vous l'enregistriez
-et le transmettiez vous-même ; les mots de passe et identifiants sont alors
-remplacés.
+Les réglages, les profils, vos saisies, la licence ou la dernière place obtenue
+et le journal des événements sont des fichiers dans votre dossier utilisateur
+sur cet ordinateur. Le mot de passe du broker et l'accès au serveur de licences
+sont conservés dans le trousseau du système d'exploitation — le trousseau macOS,
+le gestionnaire d'identification Windows ou le Secret Service sous Linux —,
+jamais en clair dans un fichier et jamais dans le journal. Le journal des
+événements reste sur l'ordinateur jusqu'à ce que vous l'enregistriez et le
+transmettiez vous-même ; les mots de passe et identifiants sont alors remplacés.
 
 ### Conservation et suppression
 
@@ -187,32 +304,41 @@ profil et il est retiré du stockage local ; supprimer une saisie annule aussi
 ses envois en attente. Le journal des événements garde au plus deux fichiers
 d'environ un mégaoctet chacun et écrase le plus ancien. Ce qui a déjà atteint
 votre broker y est conservé selon sa configuration ; Hecate ne peut pas l'y
-supprimer pour vous.
+supprimer pour vous. Un rapport d'assistance que vous nous avez envoyé est
+conservé comme ticket jusqu'à 24 mois après la clôture de votre demande ; un
+rapport qui ne peut pas être traité reste en quarantaine 30 jours au plus. Rien
+n'est supprimé sur votre appareil ; seul vous pouvez le supprimer de votre
+dossier d'envoi.
 
 ### Tiers
 
-Les applications sont construites à partir de bibliothèques Rust open source,
-dont rumqttc pour la connexion au broker ; la liste complète avec leurs
-licences figure sous « À propos ». Aucune bibliothèque d'analyse, de publicité
-ou de pistage n'est incluse. La seule destination réseau est le broker que vous
-saisissez.
+Capture est construit à partir de bibliothèques Rust open source, dont rumqttc
+pour la connexion au broker et walkers pour la carte du détail d'un actif ; la
+liste complète avec leurs licences et l'attribution des données cartographiques
+figurent sous « À propos ». Aucune bibliothèque d'analyse, de publicité ou de
+pistage n'est incluse. Les seules destinations réseau sont le broker que vous
+saisissez, le service de cartes OpenFreeMap et — si votre entreprise en exploite
+un — son serveur de licences.
 
 ### Vos droits
 
 Comme vos données se trouvent sur votre ordinateur et sur votre broker, vous
 pouvez exercer directement la plupart des droits — consulter et modifier les
 entrées dans l'application, les supprimer de l'ordinateur et gérer la
-conservation sur votre broker (accès, rectification, effacement). Pour le
-reste, contactez le responsable indiqué ci-dessous. Selon votre lieu de
-résidence, vous avez aussi le droit d'introduire une réclamation auprès d'une
-autorité de protection des données.
+conservation sur votre broker (accès, rectification, effacement). Pour le reste,
+contactez le responsable indiqué ci-dessous. Selon votre lieu de résidence, vous
+avez aussi le droit d'introduire une réclamation auprès d'une autorité de
+protection des données. Pour un rapport d'assistance que vous nous avez envoyé,
+vous pouvez demander l'accès, la rectification et l'effacement
+(info@hecateapps.com). Comme l'adresse d'expéditeur d'un courriel ne prouve pas
+qui l'a écrit, nous vérifions d'abord que la demande vient de vous.
 
 ### Responsable et contact
 
-Hecate est développé par MMM Software & Consulting. Lorsque vous utilisez
-Hecate avec votre propre broker, vous (ou votre organisation) êtes responsable
-des données que vous saisissez. Questions sur cette politique : par e-mail à
-info@hecateapps.com. Dernière mise à jour : septembre 2026.
+Hecate est développé par MMM Software & Consulting. Lorsque vous utilisez Hecate
+avec votre propre broker, vous (ou votre organisation) êtes responsable des
+données que vous saisissez. Questions sur cette politique : par e-mail à
+info@hecateapps.com. Dernière mise à jour : décembre 2026.
 
 <!-- desktop-privacy:end -->
 

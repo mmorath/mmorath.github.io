@@ -1,6 +1,7 @@
 ---
 hide:
   - toc
+description: "Datenschutz-Überblick der Hecate-Apps: Jede App hat eine eigene Erklärung, keine nutzt ein Entwickler-Backend, Analyse-Dienste Dritter oder Tracking."
 ---
 
 # Datenschutz
@@ -24,25 +25,35 @@ Daten umgeht. Wählen Sie die App, die Sie verwenden:
     ---
 
     Ein reiner Abonnent mit Live-Karte. Standort nur für den „Sie sind
-    hier"-Punkt; **nichts wird gespeichert, nichts übertragen**.
+    hier"-Punkt; Assets bleiben **nur im Arbeitsspeicher**. Die Karte lädt
+    Kacheln von Apple.
 
     [:octicons-arrow-right-24: Datenschutz Viewer](viewer-ios/index.md)
+
+-   :material-android: __Hecate Viewer__ · Android
+
+    ---
+
+    Ein reiner Abonnent mit Live-Karte. Assets bleiben **nur im
+    Arbeitsspeicher**. Die Karte lädt Kacheln von OpenFreeMap.
+
+    [:octicons-arrow-right-24: Datenschutz Viewer für Android](viewer/index.md)
 
 -   :material-television: __Apple-TV-Viewer__ · *geplant*
 
     ---
 
-    Ein reiner Abonnent. **Erhebt nichts** — keine Kamera, kein Standort,
-    keine Konten.
+    Ein reiner Abonnent. Keine Kamera, kein Standort, keine Konten. Die Karte
+    lädt Kacheln von Apple.
 
-    [:octicons-arrow-right-24: Datenschutz Viewer](viewer/index.md)
+    [:octicons-arrow-right-24: Datenschutz Viewer](viewer-tvos/index.md)
 
 -   :material-monitor: __Hecate Viewer__ · Windows, macOS, Linux
 
     ---
 
-    Liest nur vom Broker, **erfasst und veröffentlicht nichts**. Die Karte
-    lädt Kacheln von OpenFreeMap.
+    Liest vom Broker, **erfasst nichts und veröffentlicht keine Assets**. Die
+    Karte lädt Kacheln von OpenFreeMap.
 
     [:octicons-arrow-right-24: Datenschutz Desktop-Viewer](viewer-desktop/index.md)
 
@@ -50,12 +61,14 @@ Daten umgeht. Wählen Sie die App, die Sie verwenden:
 
     ---
 
-    Verfasst Profile und hält Broker-Zugangsdaten. **Keine Telemetrie.**
+    Verfasst Profile und hält Broker-Zugangsdaten. **Keine Telemetrie an uns.**
 
     [:octicons-arrow-right-24: Datenschutz Admin](admin/index.md)
 
 </div>
 
 Über alle Hecate-Apps hinweg gilt: **kein Entwickler-Backend**, **keine
-Analyse-Dienste Dritter**, **kein Tracking**. Das einzige Netzwerkziel ist der
-MQTT-Broker, den *Sie* konfigurieren und kontrollieren.
+Analyse-Dienste Dritter**, **kein Tracking**. Ihre Daten gehen an den
+MQTT-Broker, den *Sie* konfigurieren und kontrollieren. Welche weiteren
+Verbindungen eine App aufbaut, etwa für die Karte oder zum Lesen von Codes auf
+Android, steht in ihrer Erklärung.

@@ -74,4 +74,4 @@ braucht keine Einrichtung der Daten selbst.
 
 Siehe auch die Datenschutzerklärungen der
 [Erfassungs-App](../../privacy/capture/index.md) und des
-[Apple-TV-Viewers](../../privacy/viewer/index.md).
+[Apple-TV-Viewers](../../privacy/viewer-tvos/index.md).

@@ -1,6 +1,7 @@
 ---
 hide:
   - toc
+description: "Privacy overview for the Hecate apps: each app has its own policy, and none uses a developer backend, third-party analytics or tracking."
 ---
 
 # Privacy
@@ -23,16 +24,26 @@ differently. Pick the app you're using:
 
     ---
 
-    A pure subscriber with a live map. Location only for the "you are here"
-    dot; **nothing stored, nothing transmitted**.
+    A pure subscriber with a live map. Location only for the "you are here" dot;
+    assets stay **in memory only**. The map loads tiles from Apple.
 
     [:octicons-arrow-right-24: Viewer privacy](viewer-ios/index.md)
+
+-   :material-android: __Hecate Viewer__ · Android
+
+    ---
+
+    A pure subscriber with a live map. Assets stay **in memory only**. The map
+    loads tiles from OpenFreeMap.
+
+    [:octicons-arrow-right-24: Android Viewer privacy](viewer/index.md)
 
 -   :material-television: __Apple TV viewer__ · *planned*
 
     ---
 
-    A pure subscriber. **Collects nothing** — no camera, no location, no accounts.
+    A pure subscriber. No camera, no location, no accounts. The map loads tiles
+    from Apple.
 
     [:octicons-arrow-right-24: Apple TV viewer privacy](viewer-tvos/index.md)
 
@@ -40,7 +51,7 @@ differently. Pick the app you're using:
 
     ---
 
-    Reads from the broker only, **captures and publishes nothing**. The map
+    Reads from the broker, **captures nothing and publishes no assets**. The map
     loads tiles from OpenFreeMap.
 
     [:octicons-arrow-right-24: Desktop Viewer privacy](viewer-desktop/index.md)
@@ -49,12 +60,13 @@ differently. Pick the app you're using:
 
     ---
 
-    Authors profiles and holds broker credentials. **No telemetry.**
+    Authors profiles and holds broker credentials. **No telemetry to us.**
 
     [:octicons-arrow-right-24: Admin privacy](admin/index.md)
 
 </div>
 
 Across all Hecate apps there is **no developer backend**, **no third-party
-analytics**, and **no tracking**. The only network destination is the MQTT
-broker *you* configure and control.
+analytics**, and **no tracking**. Your data goes to the MQTT broker *you*
+configure and control. Which other connections an app makes, for the map or for
+reading codes on Android, for example, is described in its policy.

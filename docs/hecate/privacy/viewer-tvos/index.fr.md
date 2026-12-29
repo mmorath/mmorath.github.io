@@ -1,6 +1,10 @@
+---
+description: "Politique de confidentialité de Hecate Viewer TV : un mur d'affichage en direct pour Apple TV sans caméra, photos, localisation ni compte utilisateur."
+---
+
 # Politique de confidentialité — Hecate Viewer TV
 
-**Date d'entrée en vigueur :** 24/08/2026
+**Date d'entrée en vigueur :** 29/12/2026
 **Développeur :** Matthias Morath
 
 Hecate Viewer TV est un **affichage**. L'app fonctionne sur un Apple TV, se
@@ -23,20 +27,24 @@ les actifs qui y sont publiés. C'est un abonné, pas un capteur.
 Il n'existe **aucun backend exploité par le développeur**. Le développeur ne
 reçoit aucune de vos données.
 
-## Les deux choses avec lesquelles elle communique
+## Les trois choses avec lesquelles elle communique
 
-Voici la totalité de l'activité réseau de l'app :
+L'app utilise le réseau pour trois choses :
 
-1. **Votre réseau local, une fois, pour la configuration.** Saisir du texte avec
+1. **Votre réseau local, pour la configuration.** Saisir du texte avec
    une télécommande est pénible : le téléviseur ne saisit donc jamais rien. Il
    affiche un code QR et attend sur votre réseau local que **Hecate Viewer sur
    votre iPhone ou iPad** lui transmette la configuration du broker. tvOS vous
    demande l'autorisation d'accès au réseau local la première fois ; le transfert
    est chiffré, circule uniquement entre vos deux appareils et n'atteint aucun de
-   nos serveurs. La configuration — identifiants du broker inclus — va
-   directement dans le trousseau de l'appareil.
+   nos serveurs. La configuration est enregistrée sur l'Apple TV, le mot de
+   passe du broker dans le trousseau de l'appareil.
 2. **Votre broker MQTT, pour s'abonner.** Ensuite l'app **lit** depuis le broker
-   que vous lui avez indiqué, et rien d'autre.
+   que vous lui avez indiqué.
+3. **Apple, pour la carte.** Dès que le mur affiche des actifs, la carte charge
+   ses tuiles auprès d'Apple. Chaque demande indique à Apple la partie de la
+   carte affichée, donc à peu près où se trouvent les actifs, et, comme toute
+   requête sur Internet, votre adresse IP.
 
 ## Ce qu'elle affiche
 
@@ -48,24 +56,28 @@ actifs reçus sont conservés **en mémoire uniquement** ; quitter l'app les eff
 
 ## Où vont les données
 
-Nulle part de nouveau. L'app se contente de **lire** depuis votre broker. Elle ne
-publie jamais, n'écrit jamais et ne transmet aucune donnée au développeur ni à un
-tiers.
+L'app se contente de **lire** depuis votre broker. Elle ne publie jamais, n'écrit
+jamais et ne transmet aucune donnée au développeur. Ce qu'Apple apprend au
+chargement de la carte est décrit plus haut.
 
 ## Stockage et sécurité
 
-- L'app ne conserve que les **paramètres de connexion au broker** avec lesquels
-  elle a été jumelée, afin de se reconnecter après une coupure de courant sans
-  être jumelée à nouveau, plus un cache des **documents de profil** du broker
-  (descriptions de workflow et leurs couleurs, sans donnée personnelle).
+- L'app conserve les **paramètres de connexion au broker** avec lesquels elle a
+  été jumelée, afin de se reconnecter après une coupure de courant sans être
+  jumelée à nouveau, plus un cache des **documents de profil** du broker
+  (descriptions de workflow et leurs couleurs ; leur contenu est décidé par la
+  personne qui les publie). tvOS peut vider ce cache, et il est supprimé en même
+  temps que le broker.
 - Le mot de passe du broker est conservé dans le **trousseau de l'appareil**,
-  jamais en clair et jamais dans les journaux. Les journaux de diagnostic restent
-  sur l'appareil et ne notent que la *longueur* des valeurs sensibles, jamais leur
-  contenu.
+  jamais en clair et jamais dans les journaux. Le journal des événements reste sur
+  l'appareil. Il ne contient ni mot de passe ni valeur de champ d'un actif, mais
+  il peut citer le nom, l'adresse et les topics d'un broker, le téléphone qui a
+  envoyé la configuration et des identifiants d'actifs.
 - Les connexions au broker peuvent utiliser **TLS** (`mqtts`), de sorte que les
   données en transit sont chiffrées.
-- Le seul autre état stocké est une préférence d'affichage — le profil ou la zone
-  auquel le mur est restreint — dans les réglages propres à l'app.
+- L'app enregistre aussi la configuration du mur : le profil ou la zone auquel il
+  est restreint, dans le trousseau de l'appareil ; le nom du mur, la durée
+  d'affichage et l'interrupteur démo, dans les réglages propres à l'app.
 
 ## Vos choix
 

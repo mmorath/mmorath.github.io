@@ -1,6 +1,10 @@
+---
+description: "Política de privacidad de Hecate Viewer para iPhone y iPad: cámara solo para escanear, ubicación solo con su permiso, activos solo en memoria."
+---
+
 # Política de privacidad — Hecate Viewer (iPhone)
 
-**Fecha de entrada en vigor:** 2026-07-05
+**Fecha de entrada en vigor:** 2026-12-29
 **Desarrollador:** Matthias Morath
 
 Hecate Viewer es un **monitor de solo lectura**. Se conecta a un broker MQTT
@@ -15,42 +19,53 @@ suscriptor, no un sensor.
   ningún tipo;
 - no tiene **cuentas de usuario** y no pide información personal;
 - usa la **cámara únicamente** cuando usted decide escanear en los Ajustes un
-  código QR de aprovisionamiento del broker — no se almacena ni se transmite
-  ninguna imagen;
-- usa su **ubicación únicamente** para mostrar el punto «usted está aquí» en
-  el mapa en vivo, *y solo si usted concede el permiso* — nunca se almacena y
-  nunca se transmite. Rechácelo o revóquelo en cualquier momento; el mapa
-  simplemente pierde el punto azul.
+  código QR de aprovisionamiento del broker o el código de emparejamiento de un
+  Apple TV — no se almacena ni se transmite ninguna imagen;
+- usa su **ubicación** para mostrar el punto «usted está aquí» en el mapa en
+  vivo, *y solo si usted concede el permiso*. No se almacena ni va a su broker.
+  Rechace o revoque el permiso en cualquier momento; el mapa simplemente pierde
+  el punto azul.
 
 No existe **ningún backend alojado operado por el desarrollador**. El
 desarrollador no recibe ninguno de sus datos.
 
 ## Qué muestra
 
-La aplicación se **suscribe** al broker que usted le indica y muestra los
-datos de activos que recibe — los objetos, sus campos capturados y cualquier
+La aplicación se **suscribe** al broker que usted le indica y muestra los datos
+de activos que recibe — los objetos, sus campos capturados y cualquier
 información de ubicación o de perfil que el broker ya contiene. Esos datos se
 crean en otro lugar (con la aplicación de captura) y se rigen por completo por
 **su** broker y sus permisos. Los activos recibidos se mantienen **solo en
-memoria**; al salir de la aplicación se descartan. También puede establecer un
-límite de tiempo de visualización, tras el cual los activos mostrados
-desaparecen de la pantalla por sí solos.
+memoria**; al salir de la aplicación se descartan. Antes de eso, la aplicación
+borra un activo de la memoria cuando vence su tiempo de visualización. Por
+defecto son 24 horas tras el último mensaje; usted puede cambiar el tiempo o
+quitar el límite.
 
 ## Adónde van los datos
 
-A ningún sitio nuevo. El visor solo **lee** de su broker. Nunca publica, nunca
-escribe y nunca transmite datos al desarrollador ni a terceros.
+El visor solo **lee** de su broker. Nunca publica, nunca escribe y nunca
+transmite datos al desarrollador. Hay otras dos conexiones:
+
+- **Apple, para el mapa.** El mapa en vivo y el mapa de un activo cargan sus
+  teselas desde Apple. Cada petición comunica a Apple la parte del mapa en
+  pantalla, y con ello aproximadamente dónde están los activos, y, como toda
+  petición en internet, su dirección IP.
+- **Su Apple TV, si usted lo elige.** «Enviar al Apple TV» envía una
+  configuración de broker, contraseña incluida, y el nombre de su dispositivo una
+  sola vez, cifrados, por su red local directamente al Apple TV cuyo código
+  escaneó y confirmó; nunca por internet.
 
 ## Almacenamiento y seguridad
 
 - La aplicación conserva únicamente los **ajustes de conexión al broker** que
   usted introduce, para poder reconectarse, además de una caché de los
-  **documentos de perfil** del broker (descripciones de flujos de trabajo que
-  no contienen datos personales).
+  **documentos de perfil** del broker (descripciones de flujos de trabajo; su
+  contenido lo decide quien los publica).
 - Cualquier contraseña se guarda en el **llavero de iOS (Keychain)**, nunca en
-  texto plano y nunca se escribe en los registros. Los registros de
-  diagnóstico permanecen en el dispositivo y anotan solo la *longitud* de los
-  valores sensibles, nunca su contenido.
+  texto plano y nunca se escribe en los registros. El registro de eventos
+  permanece en el dispositivo. No contiene contraseñas ni valores de campos de
+  activos, pero puede citar el nombre, la dirección y los topics de un broker e
+  identificadores de activos.
 - Las conexiones con el broker pueden usar **TLS** (`mqtts`), de modo que los
   datos en tránsito van cifrados.
 
@@ -62,27 +77,40 @@ escribe y nunca transmite datos al desarrollador ni a terceros.
   cualquier momento en los Ajustes de la aplicación. Los datos de activos
   mostrados se rigen por las reglas de retención y de acceso de *su* broker.
 
-## Informes de diagnóstico que usted nos envía
+## Informe de soporte
 
-Hay una única excepción a todo lo anterior, y la decisión es suya cada vez: en
-**Ajustes → Registro de eventos** puede **enviarnos** un informe si desea ayuda.
-Nunca ocurre por sí solo.
+Hay una única excepción a todo lo anterior, y la decisión es suya cada vez:
 
-- Usted ve el informe **completo** antes de que salga del dispositivo: nada se
-  añade después de esa pantalla.
-- Usted decide **en cada ocasión**.
-- Lo envía desde **su propia aplicación de correo**. La app no envía nada en
-  segundo plano; no existe ningún servidor nuestro al que pudiera enviarlo.
-- Contiene: dispositivo y versión del sistema, versión de la app y del núcleo,
-  su plan (free/pro) y líneas de registro. **Nunca** fotos, ubicaciones,
-  contraseñas, tokens ni credenciales del broker: los patrones correspondientes
-  se sustituyen antes del envío.
-- Un **comentario** y una **dirección de respuesta** son opcionales. Usamos la
-  dirección únicamente para responder a ese informe.
+Cuando elige «Notificar el error» o «Enviar a Hecate» en la app, esta crea un
+informe sobre el problema. Contiene la app y su versión, el tipo de dispositivo
+y la versión del sistema, el idioma, la región y la zona horaria, su plan y los
+eventos de la última hora. Se añaden sus
+respuestas a dos preguntas opcionales y, si desea una respuesta, su dirección de
+respuesta. Las contraseñas, credenciales, direcciones de broker, topics,
+identificadores de activos y de dispositivos, fotos,
+ubicaciones y valores capturados no se incluyen o se ocultan antes. Los archivos
+de licencia no se incluyen nunca.
 
-Si prefiere quedarse el informe o dárselo a su propio departamento de TI:
-«Compartir …» en la misma pantalla se lo entrega como archivo de texto, sin que
-nosotros veamos nada.
+Usted ve el informe completo antes de que salga de su dispositivo y lo envía
+usted mismo desde su programa de correo a support@hecateapps.com. La app no
+envía nada por sí sola. No hay telemetría ni datos de uso.
+
+El correo llega al buzón de Hecate y se incorpora a nuestro sistema de tickets
+(Odoo), que un proveedor de alojamiento opera para nosotros. Allí se crea un
+ticket con los datos del informe para que podamos atender su consulta. Un
+informe que no puede procesarse (dañado, demasiado grande, contradictorio) se
+retiene como máximo 30 días y después se elimina. Eliminamos el informe del
+ticket 24 meses después de cerrar su consulta.
+
+Incluso un informe con datos ocultos no es anónimo: su dirección de correo y su
+dirección de respuesta son datos personales o pueden vincularse a una persona. El correo viaja cifrado, pero no de extremo a extremo.
+
+La base jurídica es el art. 6, apdo. 1, letra b) del RGPD cuando consulta como
+cliente con contrato; en otro caso la letra f) (nuestro interés legítimo en
+responder a su consulta). Sus derechos de acceso, rectificación y supresión no
+cambian; escriba a info@hecateapps.com.
+
+Cómo es el informe, paso a paso: [Cómo funciona el informe de la app](https://hecateapps.tertius.agenterp.com/es/hecate/support/report/).
 
 ## Menores
 

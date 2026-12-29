@@ -1,6 +1,10 @@
+---
+description: "Datenschutzerklärung von Hecate Viewer TV: eine Live-Wand für Apple TV ohne Kamera, Fotozugriff, Standort, Benutzerkonten und Tracking-SDKs."
+---
+
 # Datenschutzerklärung — Hecate Viewer TV
 
-**Gültig ab:** 24.08.2026
+**Gültig ab:** 29.12.2026
 **Entwickler:** Matthias Morath
 
 Hecate Viewer TV ist eine **Anzeige**. Die App läuft auf einem Apple TV,
@@ -24,20 +28,25 @@ Sensor.
 Es gibt **kein vom Entwickler betriebenes Backend**. Der Entwickler erhält keine
 Ihrer Daten.
 
-## Die zwei Dinge, mit denen sie spricht
+## Die drei Dinge, mit denen sie spricht
 
-Das ist die gesamte Netzwerkaktivität der App:
+Die App nutzt das Netzwerk für drei Dinge:
 
-1. **Ihr lokales Netzwerk, einmal, zur Einrichtung.** Tippen mit der
+1. **Ihr lokales Netzwerk, zur Einrichtung.** Tippen mit der
    Fernbedienung ist eine Qual, deshalb tippt der Fernseher nie. Stattdessen
    zeigt er einen QR-Code und wartet in Ihrem lokalen Netzwerk darauf, dass
    **Hecate Viewer auf Ihrem iPhone oder iPad** ihm die Broker-Konfiguration
    übergibt. tvOS fragt beim ersten Mal Ihre Erlaubnis für den Zugriff auf das
    lokale Netzwerk; die Übergabe ist verschlüsselt, läuft ausschließlich zwischen
-   Ihren beiden Geräten und erreicht keinen unserer Server. Die Konfiguration —
-   samt Broker-Zugangsdaten — wandert direkt in den Schlüsselbund des Geräts.
+   Ihren beiden Geräten und erreicht keinen unserer Server. Die Konfiguration
+   wird auf dem Apple TV gespeichert, das Broker-Passwort im Schlüsselbund des
+   Geräts.
 2. **Ihr MQTT-Broker, zum Abonnieren.** Danach **liest** die App von dem Broker,
-   auf den Sie sie gerichtet haben, und von nichts anderem.
+   auf den Sie sie gerichtet haben.
+3. **Apple, für die Karte.** Sobald die Wand Assets zeigt, lädt die Karte ihre
+   Kacheln von Apple. Jeder Abruf nennt Apple den gezeigten Kartenausschnitt und
+   damit ungefähr, wo die Assets sind, und wie jeder Abruf im Netz Ihre
+   IP-Adresse.
 
 ## Was sie anzeigt
 
@@ -50,24 +59,28 @@ App sind sie weg.
 
 ## Wohin die Daten gehen
 
-Nirgendwohin Neues. Die App **liest** nur von Ihrem Broker. Sie veröffentlicht
-nie, schreibt nie und übermittelt keine Daten an den Entwickler oder Dritte.
+Die App **liest** nur von Ihrem Broker. Sie veröffentlicht nie, schreibt nie und
+übermittelt keine Daten an den Entwickler. Was Apple beim Laden der Karte
+erfährt, steht oben.
 
 ## Speicherung und Sicherheit
 
-- Die App speichert nur die **Broker-Verbindungseinstellungen**, mit denen sie
+- Die App speichert die **Broker-Verbindungseinstellungen**, mit denen sie
   gekoppelt wurde, damit sie sich nach einem Stromausfall ohne erneute Kopplung
   wieder verbinden kann, sowie einen Zwischenspeicher der **Profildokumente**
-  des Brokers (Workflow-Beschreibungen und ihre Farben, die keine
-  personenbezogenen Daten enthalten).
+  des Brokers (Workflow-Beschreibungen und ihre Farben; was darin steht,
+  bestimmt, wer sie veröffentlicht). tvOS kann diesen Zwischenspeicher leeren,
+  und er wird zusammen mit dem Broker entfernt.
 - Das Broker-Passwort liegt im **Schlüsselbund des Geräts**, nie im Klartext und
-  nie in Protokollen. Diagnoseprotokolle bleiben auf dem Gerät und halten von
-  sensiblen Werten nur die *Länge* fest, nie den Inhalt.
+  nie in Protokollen. Das Ereignisprotokoll bleibt auf dem Gerät. Es enthält
+  kein Passwort und keine Feldwerte von Assets, kann aber Name, Adresse und
+  Topics eines Brokers, das Telefon, das die Konfiguration gesendet hat, und
+  Asset-Kennungen nennen.
 - Verbindungen zum Broker können **TLS** (`mqtts`) nutzen, sodass Daten während
   der Übertragung verschlüsselt sind.
-- Der einzige weitere gespeicherte Zustand ist eine Anzeigeeinstellung — auf
-  welches Profil oder welche Zone die Wand eingegrenzt ist — in den
-  app-eigenen Einstellungen.
+- Die App speichert auch, wie die Wand eingerichtet ist: auf welches Profil oder
+  welche Zone sie eingegrenzt ist, im Schlüsselbund des Geräts; Name der Wand,
+  Anzeigedauer und Demo-Schalter in den app-eigenen Einstellungen.
 
 ## Ihre Wahl
 

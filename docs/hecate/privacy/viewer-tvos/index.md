@@ -1,6 +1,10 @@
+---
+description: "Privacy policy of Hecate Viewer TV: a live wall display for Apple TV with no camera, no photo access, no location, no accounts and no tracking."
+---
+
 # Privacy Policy — Hecate Viewer TV
 
-**Effective date:** 2026-08-24
+**Effective date:** 2026-12-29
 **Developer:** Matthias Morath
 
 Hecate Viewer TV is a **display**. It runs on an Apple TV, connects to an MQTT
@@ -23,19 +27,23 @@ It is a subscriber, not a sensor.
 There is **no hosted backend operated by the developer**. The developer receives
 none of your data.
 
-## The two things it talks to
+## The three things it talks to
 
-This is the whole of the app's network activity:
+The app uses the network for three things:
 
-1. **Your local network, once, to be set up.** Typing on a remote is painful, so
+1. **Your local network, to be set up.** Typing on a remote is painful, so
    the TV never types. Instead it shows a QR code and waits on your local
    network for **Hecate Viewer on your iPhone or iPad** to hand it the broker
    configuration. tvOS asks your permission for local-network access the first
    time this happens; the handoff is encrypted, travels only between your two
-   devices, and reaches no server of ours. The configuration — including the
-   broker credential — goes straight into the device keychain.
+   devices, and reaches no server of ours. The configuration is stored on the
+   Apple TV, the broker password in the device keychain.
 2. **Your MQTT broker, to subscribe.** After that the app **reads** from the
-   broker you pointed it at, and nothing else.
+   broker you pointed it at.
+3. **Apple, for the map.** As soon as the wall shows assets, the map loads its
+   tiles from Apple. Each request tells Apple the part of the map on screen, and
+   so roughly where the assets are, and, like every request on the internet,
+   your IP address.
 
 ## What it displays
 
@@ -47,22 +55,26 @@ held **in memory only**; quitting the app discards them.
 
 ## Where data goes
 
-Nowhere new. The app only **reads** from your broker. It never publishes, never
-writes, and never transmits data to the developer or any third party.
+The app only **reads** from your broker. It never publishes, never writes, and
+never transmits data to the developer. What Apple learns when the map loads is
+described above.
 
 ## Storage and security
 
-- The app keeps only the **broker connection settings** it was paired with, so
-  it can reconnect after a power cut without being paired again, plus a cache of
-  the broker's **profile documents** (workflow descriptions and their colours,
-  which carry no personal data).
+- The app keeps the **broker connection settings** it was paired with, so it can
+  reconnect after a power cut without being paired again, plus a cache of the
+  broker's **profile documents** (workflow descriptions and their colours; what
+  they say is decided by whoever publishes them). tvOS may empty this cache, and
+  it is removed together with the broker.
 - The broker password is held in the **device keychain**, never in plain text
-  and never written to logs. Diagnostic logs stay on the device and record only
-  the *length* of sensitive values, never their content.
+  and never written to logs. The event log stays on the device. It contains no
+  password and no field values of assets, but it can name a broker, its address
+  and topics, the phone that sent the configuration, and asset IDs.
 - Connections to the broker can use **TLS** (`mqtts`) so data in transit is
   encrypted.
-- The app's only other stored state is display preference — which profile or
-  zone the wall is scoped to — kept in the app's own preferences.
+- The app also stores how the wall is set up: which profile or zone it is scoped
+  to, in the device keychain; the wall's name, the display time and the demo
+  switch, in the app's own preferences.
 
 ## Your choices
 

@@ -75,4 +75,4 @@ requiere ninguna configuración de los datos en sí.
 
 Consulte también las políticas de privacidad de la
 [aplicación de captura](../../privacy/capture/index.md) y del
-[visor de Apple TV](../../privacy/viewer/index.md).
+[visor de Apple TV](../../privacy/viewer-tvos/index.md).

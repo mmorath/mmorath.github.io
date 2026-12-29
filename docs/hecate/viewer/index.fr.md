@@ -49,6 +49,6 @@ et publiées par l'application de saisie.
 
 ---
 
-[:octicons-arrow-right-24: Confidentialité](../privacy/viewer/index.md) ·
+[:octicons-arrow-right-24: Confidentialité](../privacy/viewer-tvos/index.md) ·
 [:octicons-arrow-right-24: Assistance](../support/operator/index.md) ·
 [:octicons-arrow-right-24: L'application de saisie](../capture/index.md)

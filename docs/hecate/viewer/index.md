@@ -46,6 +46,6 @@ and published by the capture app.
 
 ---
 
-[:octicons-arrow-right-24: Privacy](../privacy/viewer/index.md) ·
+[:octicons-arrow-right-24: Privacy](../privacy/viewer-tvos/index.md) ·
 [:octicons-arrow-right-24: Support](../support/operator/index.md) ·
 [:octicons-arrow-right-24: The capture app](../capture/index.md)
